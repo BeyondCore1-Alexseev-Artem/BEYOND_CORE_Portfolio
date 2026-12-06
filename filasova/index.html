@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ФИЛАСОВА — BEYOND CORE ПОРТФОЛИО</title>
+<link rel="preload" href="akony-bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700;800;900&family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:'akony-bold';src:url('akony-bold.woff2') format('woff2'),url('akony-bold.woff') format('woff');font-display:swap}
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0a0a0a;
+  --bg2:#111111;
+  --accent:#c8ff00;
+  --accent-dim:rgba(200,255,0,.15);
+  --white:#ffffff;
+  --muted:#888888;
+  --fd:'akony-bold','Unbounded',sans-serif;
+  --fb:'Golos Text',system-ui,sans-serif;
+  --heading:'Unbounded',var(--fb);
+  --gutter:clamp(16px,4vw,48px);
+  --edge:max(var(--gutter),calc((100% - 1440px)/2));
+  --section-space:clamp(54px,8vw,100px);
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--fb);
+  background:var(--bg);
+  color:var(--white);
+}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+button{font-family:inherit}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+[id]{scroll-margin-top:84px}
+.icon{width:24px;height:24px;flex:none;display:block}
+
+/* ===== ШАПКА ===== */
+.nav{
+  position:sticky;top:0;z-index:100;
+  padding:12px var(--edge);
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  background:var(--bg);border-bottom:1px solid rgba(255,255,255,.1);
+}
+.logo{font-family:var(--fd);font-weight:900;font-size:clamp(10px,1.15vw,15px);letter-spacing:-.02em;line-height:1.15;white-space:nowrap}
+.logo .logo-outline{color:#fff;-webkit-text-fill-color:transparent;-webkit-text-stroke:.075em #fff}
+.logo span{color:var(--accent)}
+.nav-links{display:flex;align-items:center;gap:clamp(12px,2.1vw,30px)}
+.nav-links a,.mobile-menu a{
+  display:flex;align-items:center;min-height:44px;
+  font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+}
+.nav-links a:hover,.mobile-menu a:hover{color:var(--accent)}
+.nav-cta{
+  display:inline-flex;align-items:center;justify-content:center;min-height:44px;
+  padding:8px 18px;border-radius:99px;background:var(--accent);color:#000;
+  font-size:12px;font-weight:700;text-transform:uppercase;white-space:nowrap;
+}
+.nav-cta:hover{background:#d6ff40}
+.mobile-menu{display:none}
+
+/* ===== HERO ===== */
+.hero{
+  min-height:calc(100svh - 69px);
+  padding:clamp(36px,6vw,84px) var(--edge);
+  display:grid;
+  grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);
+  gap:clamp(24px,5vw,72px);
+  overflow:clip;
+  align-items:center;
+  position:relative;
+}
+.hero-left{position:relative;z-index:2;container-type:inline-size}
+.hero-tag{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:8px 16px;border-radius:99px;
+  background:var(--accent-dim);border:1px solid var(--accent);
+  font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+  color:var(--accent);margin-bottom:28px;
+}
+.hero-tag .dot{width:6px;height:6px;flex:none;border-radius:50%;background:var(--accent);animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.hero-title{
+  font-family:var(--fd);font-weight:900;
+  font-size:clamp(21px,3.8vw,80px);
+  font-size:clamp(21px,7.65cqi,80px);
+  line-height:1.12;
+  letter-spacing:-1px;
+  text-transform:uppercase;
+  margin-bottom:28px;
+}
+.hero-title .name{display:block;white-space:nowrap}
+.hero-title .outline{-webkit-text-stroke:2px var(--white);color:transparent}
+.hero-title .accent{color:var(--accent)}
+.hero-sub{font-size:16px;line-height:1.5;color:var(--muted);max-width:480px;margin-bottom:36px}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap}
+.btn{
+  padding:16px 30px;border-radius:99px;
+  font-family:var(--heading);font-size:12px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;text-align:center;
+  transition:transform .25s,box-shadow .25s;
+  position:relative;overflow:hidden;
+}
+.btn-primary{background:var(--accent);color:#000;box-shadow:0 10px 30px rgba(200,255,0,.3)}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 14px 40px rgba(200,255,0,.5)}
+.btn-ghost{background:transparent;color:var(--white);border:1px solid rgba(255,255,255,.2)}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+.btn .arrow{transition:transform .25s}
+.btn:hover .arrow{transform:translateX(4px)}
+
+/* ВРАЩАЮЩИЙСЯ КРУГ */
+.hero-right{position:relative;display:grid;place-items:center;aspect-ratio:1;width:min(100%,520px);margin:0 auto}
+.spin-ring{
+  position:absolute;inset:0;
+  animation:spin 22s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.spin-ring svg{width:100%;height:100%}
+.spin-ring text{
+  font-family:var(--fd);font-size:15px;font-weight:700;
+  fill:var(--accent);letter-spacing:4px;text-transform:uppercase;
+}
+.hero-photo{
+  position:relative;z-index:2;
+  width:72%;aspect-ratio:3/4;
+  border-radius:20px;overflow:hidden;
+  box-shadow:0 30px 80px rgba(0,0,0,.6);
+}
+.hero-photo img{width:100%;height:100%;object-fit:cover;filter:grayscale(100%) contrast(1.1)}
+.hero-photo::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(180deg,transparent 50%,rgba(0,0,0,.5));
+}
+.hero-badge{
+  position:absolute;z-index:3;
+  bottom:8%;right:2%;
+  width:clamp(70px,9vw,108px);aspect-ratio:1;border-radius:50%;
+  background:var(--accent);color:#000;
+  display:grid;place-items:center;
+  font-family:var(--heading);font-weight:900;font-size:clamp(10px,1.1vw,14px);
+  text-align:center;line-height:1.2;
+  animation:float 4s ease-in-out infinite;
+}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-12px) rotate(6deg)}}
+
+/* ===== MARQUEE ===== */
+.marquee{
+  padding:30px 0;
+  border-top:1px solid rgba(255,255,255,.08);
+  border-bottom:1px solid rgba(255,255,255,.08);
+  overflow:hidden;
+  background:var(--bg2);
+}
+.marquee-track{display:flex;gap:60px;animation:scroll 30s linear infinite;white-space:nowrap}
+@keyframes scroll{to{transform:translateX(-50%)}}
+.marquee-item{
+  font-family:var(--fd);font-weight:900;font-size:clamp(32px,5vw,64px);
+  text-transform:uppercase;letter-spacing:-1px;
+  display:flex;align-items:center;gap:60px;
+}
+.marquee-item .star{color:var(--accent);font-size:.7em}
+
+/* ===== СЕКЦИИ ===== */
+section{padding:var(--section-space) var(--edge);position:relative}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:50px;flex-wrap:wrap;gap:20px}
+.sec-num{font-family:var(--heading);font-size:13px;color:var(--accent);letter-spacing:3px;margin-bottom:12px}
+.sec-title{font-family:var(--fd);font-weight:900;font-size:clamp(23px,4.35vw,62px);line-height:1.18;letter-spacing:-.035em;text-transform:uppercase;overflow-wrap:anywhere;text-wrap:balance}
+.sec-title .accent{color:var(--accent)}
+.sec-desc{max-width:420px;color:var(--muted);font-size:15px;line-height:1.6}
+
+/* ===== ОБО МНЕ ===== */
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,68px);align-items:center}
+.about-photo{
+  aspect-ratio:4/5;border-radius:20px;overflow:hidden;
+  position:relative;
+}
+.about-photo img{width:100%;height:100%;object-fit:cover;filter:grayscale(100%);transition:transform .8s}
+.about-photo:hover img{transform:scale(1.05)}
+.about-photo::before{
+  content:'[ CONTENT CREATOR ]';
+  position:absolute;top:20px;left:20px;z-index:2;
+  font-family:var(--heading);font-size:10px;letter-spacing:.08em;
+  color:var(--accent);background:rgba(0,0,0,.6);padding:6px 12px;border-radius:6px;
+}
+.about-text h3{font-family:var(--fd);font-size:clamp(17px,2.55vw,34px);font-weight:800;line-height:1.3;margin-bottom:24px;text-transform:uppercase;overflow-wrap:anywhere;text-wrap:pretty}
+.about-text h3 em{font-style:normal;color:var(--accent)}
+.about-text p{color:var(--muted);font-size:15px;line-height:1.7;margin-bottom:16px}
+.about-stats{container-type:inline-size;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,2vw,20px);margin-top:36px;padding-top:36px;border-top:1px solid rgba(255,255,255,.1)}
+.stat .n{font-family:var(--fd);font-weight:900;font-size:clamp(14px,5.45cqi,39px);color:var(--accent);line-height:1;white-space:nowrap}
+.stat .l{font-size:11px;color:var(--muted);margin-top:8px;text-transform:uppercase;letter-spacing:.04em;overflow-wrap:anywhere}
+
+/* ===== УСЛУГИ ===== */
+.services{background:var(--bg2)}
+.srv-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.srv{
+  padding:clamp(20px,3.5vw,36px);border-radius:24px;
+  display:flex;flex-direction:column;align-items:flex-start;
+  background:var(--white);color:#000;
+  position:relative;overflow:hidden;
+  transition:transform .4s;
+}
+.srv:hover{transform:translateY(-6px)}
+.srv.dark{background:var(--bg);color:var(--white);border:1px solid rgba(255,255,255,.1)}
+.srv.dark .srv-price{color:var(--accent)}
+.srv.dark .srv-btn{background:var(--accent);color:#000}
+.srv-ico{
+  width:52px;height:52px;border-radius:14px;margin-bottom:20px;
+  display:grid;place-items:center;background:rgba(0,0,0,.07);
+}
+.srv.dark .srv-ico{background:var(--accent-dim);color:var(--accent)}
+.srv-name{font-family:var(--fd);font-weight:800;font-size:clamp(13px,1.8vw,22px);max-width:100%;text-transform:uppercase;margin-bottom:14px;line-height:1.3;overflow-wrap:anywhere;text-wrap:pretty}
+.srv-desc{font-size:15px;line-height:1.55;opacity:.78;margin-bottom:24px}
+.srv-price{font-family:var(--heading);font-weight:900;font-size:clamp(15px,2.2vw,25px);margin-top:auto;margin-bottom:20px;line-height:1.4}
+.srv-price .from{font-family:var(--fb);font-size:12px;font-weight:700;opacity:.72;text-transform:uppercase;margin-right:.35em}
+.srv-btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:12px 22px;border-radius:99px;min-height:44px;
+  background:#000;color:var(--white);
+  font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;
+  transition:transform .2s;
+}
+.srv:hover .srv-btn{transform:translateX(4px)}
+.srv-num{position:absolute;top:24px;right:28px;font-family:var(--heading);font-size:13px;font-weight:700;opacity:.3}
+
+/* ===== КЕЙСЫ ===== */
+.cases-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.case{
+  aspect-ratio:3/4;border-radius:16px;overflow:hidden;
+  position:relative;
+}
+.case img{width:100%;height:100%;object-fit:cover;filter:grayscale(100%);transition:transform .6s,filter .6s}
+.case:hover img{transform:scale(1.08);filter:grayscale(0%)}
+.case-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(180deg,transparent 35%,rgba(0,0,0,.88));
+  padding:clamp(10px,2.6vw,24px);display:flex;flex-direction:column;justify-content:flex-end;
+  pointer-events:none;
+}
+.case-brand{font-family:var(--fd);font-size:clamp(10px,1.65vw,20px);font-weight:800;text-transform:uppercase;margin-bottom:4px;overflow-wrap:anywhere}
+.case-cat{font-size:clamp(10px,1.4vw,12px);color:var(--accent);letter-spacing:.06em;text-transform:uppercase}
+/* Видео в кейсах — центрирование и заполнение */
+.case video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+/* ===== FAQ ===== */
+.faq{background:var(--bg2)}
+.faq-list{max-width:900px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+.faq-item{
+  background:var(--bg);border:1px solid rgba(255,255,255,.08);
+  border-radius:16px;overflow:hidden;
+  transition:border-color .3s;
+}
+.faq-item.open{border-color:var(--accent)}
+.faq-q{
+  width:100%;padding:clamp(14px,3vw,22px) clamp(14px,3vw,26px);
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  font-family:var(--heading);font-size:clamp(12px,2vw,15px);font-weight:700;
+  color:inherit;background:none;border:0;text-align:left;cursor:pointer;line-height:1.5;
+}
+.faq-q:focus-visible{outline-offset:-4px}
+.faq-q .plus{
+  width:28px;height:28px;border-radius:50%;
+  background:var(--accent-dim);color:var(--accent);
+  display:grid;place-items:center;font-size:18px;
+  transition:transform .3s,background .3s;flex-shrink:0;
+}
+.faq-item.open .plus{transform:rotate(45deg);background:var(--accent);color:#000}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s ease,padding .3s}
+.faq-item.open .faq-a{max-height:30rem;padding:0 clamp(14px,3vw,26px) 22px}
+.faq-a p{color:var(--muted);font-size:14px;line-height:1.6}
+
+/* ===== КОНТАКТЫ ===== */
+.contact{
+  text-align:center;
+  padding:clamp(64px,9vw,120px) var(--edge);
+  background:var(--accent);color:#000;
+  position:relative;overflow:hidden;
+}
+.contact::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(circle at 30% 50%,rgba(255,255,255,.2),transparent 50%);
+}
+.contact-title{font-family:var(--fd);font-weight:900;font-size:clamp(22px,6.85vw,98px);line-height:1.14;letter-spacing:-.035em;text-transform:uppercase;margin-bottom:30px;position:relative}
+.contact-phone{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;max-width:100%;
+  padding:clamp(12px,3vw,20px) clamp(14px,4vw,36px);border-radius:99px;
+  background:#000;color:var(--accent);
+  font-family:var(--heading);font-weight:800;font-size:clamp(14px,3.3vw,27px);
+  margin-bottom:40px;position:relative;
+  transition:transform .3s;
+}
+.contact-phone:hover{transform:scale(1.04)}
+.contact-socials{
+  display:flex;justify-content:center;flex-wrap:wrap;gap:clamp(8px,2.5vw,16px);
+  position:relative;list-style:none;
+}
+.contact-socials li{
+  width:clamp(48px,12vw,56px);aspect-ratio:1;border-radius:50%;
+  display:grid;place-items:center;background:#000;color:var(--accent);
+}
+
+/* ===== FOOTER ===== */
+footer{padding:30px var(--edge);border-top:1px solid rgba(255,255,255,.08);display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px;font-size:12px;color:var(--muted)}
+footer a{color:var(--accent)}
+
+/* ===== АНИМАЦИИ ПОЯВЛЕНИЯ ===== */
+.reveal{transition:opacity .5s,transform .5s}
+.reveal.is-pending{opacity:0;transform:translateY(12px)}
+.reveal.is-pending:focus-within{opacity:1;transform:none}
+
+@media (max-width:850px){
+  .nav{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;min-height:64px;padding-block:9px}
+  .nav-links{display:none}
+  .mobile-menu{display:block}
+  .mobile-menu summary{
+    width:44px;height:44px;display:grid;place-items:center;list-style:none;
+    border:1px solid rgba(255,255,255,.25);border-radius:12px;cursor:pointer;
+  }
+  .mobile-menu summary::-webkit-details-marker{display:none}
+  .mobile-menu ul{
+    position:absolute;top:100%;left:0;right:0;list-style:none;
+    background:var(--bg);border-bottom:1px solid rgba(255,255,255,.15);
+    padding:6px var(--edge) 14px;
+  }
+  .mobile-menu li + li{border-top:1px solid rgba(255,255,255,.1)}
+  .hero{grid-template-columns:minmax(0,1fr);min-height:auto}
+  .hero-right{width:min(100%,360px)}
+  .hero-title{font-size:clamp(22px,7.65cqi,56px)}
+  .about{grid-template-columns:minmax(0,1fr)}
+  .about-photo{width:min(100%,480px);margin-inline:auto}
+  .cases-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:580px){
+  .nav-cta{padding-inline:10px;font-size:11px}
+  .hero-tag{font-size:10px;letter-spacing:.1em;margin-bottom:20px}
+  .hero-title,.hero-sub{margin-bottom:20px}
+  .hero-btns{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+  .btn{padding-inline:14px}
+  .sec-head{margin-bottom:30px;gap:12px}
+  .srv-grid{grid-template-columns:minmax(0,1fr)}
+  .cases-grid{gap:10px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal.is-pending{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" aria-label="Навигация по портфолио">
+  <a class="logo" href="#" aria-label="Филасова, начало страницы"><span class="logo-outline">ФИЛА</span><span>СОВА</span></a>
+  <div class="nav-links">
+    <a href="#about">Обо мне</a>
+    <a href="#services">Услуги</a>
+    <a href="#cases">Кейсы</a>
+    <a href="#faq">FAQ</a>
+    <a href="bc-training.html">Обучение</a>
+  </div>
+  <a href="#contact" class="nav-cta">Связаться</a>
+  <details class="mobile-menu">
+    <summary aria-label="Меню">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </summary>
+    <ul>
+      <li><a href="#about">Обо мне</a></li>
+      <li><a href="#services">Услуги</a></li>
+      <li><a href="#cases">Кейсы</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="bc-training.html">Обучение</a></li>
+    </ul>
+  </details>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-tag"><span class="dot"></span>BEYOND CORE · ПОРТФОЛИО 2025</div>
+    <h1 class="hero-title">
+      <span class="name"><span class="outline">ФИЛА</span><span class="accent">СОВА</span></span>
+      ФОТО<br>
+      <span class="outline">КРЕАТОР</span>
+    </h1>
+    <p class="hero-sub">Создаю контент, который говорит за ваш бренд. Ярко, стильно и со смыслом. Съёмка, монтаж, стратегия — под ключ.</p>
+    <div class="hero-btns">
+      <a href="#services" class="btn btn-primary">Смотреть услуги <span class="arrow">→</span></a>
+      <a href="bc-training.html" class="btn btn-ghost">Обучение</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="spin-ring" aria-hidden="true">
+      <svg viewBox="0 0 400 400">
+        <defs>
+          <path id="circle" d="M 200,200 m -170,0 a 170,170 0 1,1 340,0 a 170,170 0 1,1 -340,0"/>
+        </defs>
+        <text><textPath href="#circle">• PHOTO • VIDEO • CONTENT • STRATEGY • MONTAGE • BRAND • </textPath></text>
+      </svg>
+    </div>
+    <div class="hero-photo">
+      <img src="filasova.png" alt="Филасова — контент-креатор">
+    </div>
+    <div class="hero-badge">10+<br>ЛЕТ<br>ОПЫТА</div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee">
+  <div class="marquee-track" aria-hidden="true">
+    <div class="marquee-item">PHOTOGRAPHY <span class="star">✦</span> VIDEO <span class="star">✦</span> CONTENT <span class="star">✦</span> STRATEGY <span class="star">✦</span> MONTAGE <span class="star">✦</span> BRAND <span class="star">✦</span></div>
+    <div class="marquee-item">PHOTOGRAPHY <span class="star">✦</span> VIDEO <span class="star">✦</span> CONTENT <span class="star">✦</span> STRATEGY <span class="star"></span> MONTAGE <span class="star">✦</span> BRAND <span class="star"></span></div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="sec-head reveal">
+    <div>
+      <div class="sec-num">[ 01 ]</div>
+      <h2 class="sec-title">ОБО <span class="accent">МНЕ</span></h2>
+    </div>
+    <p class="sec-desc">Контент-креатор с опытом работы с fashion, beauty и lifestyle брендами. Превращаю идеи в визуальные истории.</p>
+  </div>
+  <div class="about">
+    <div class="about-photo reveal">
+      <img src="filasova.png" alt="Портрет Филасовой" loading="lazy">
+    </div>
+    <div class="about-text reveal">
+      <h3>Привет! Меня зовут <em>Филасова</em> — и я делаю контент, который работает.</h3>
+      <p>Я люблю воплощать идеи в визуальные истории. В портфолио — десятки проектов для брендов одежды, косметики и lifestyle. Работаю как с крупными компаниями, так и с начинающими предпринимателями.</p>
+      <p>Моя цель — находить сильные идеи, рассказывать compelling истории и создавать материалы, которые бренды будут использовать годами.</p>
+      <div class="about-stats">
+        <div class="stat"><div class="n" data-count="240">0</div><div class="l">Проектов</div></div>
+        <div class="stat"><div class="n" data-count="85">0</div><div class="l">Клиентов</div></div>
+        <div class="stat"><div class="n" data-count="10">0</div><div class="l">Лет опыта</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="services">
+  <div class="sec-head reveal">
+    <div>
+      <div class="sec-num">[ 02 ]</div>
+      <h2 class="sec-title">УСЛУГИ <span class="accent">И ЦЕНЫ</span></h2>
+    </div>
+    <p class="sec-desc">Полный цикл создания контента — от идеи до готовых материалов.</p>
+  </div>
+  <div class="srv-grid">
+    <div class="srv reveal">
+      <div class="srv-num">01</div>
+      <div class="srv-ico"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4m8-4v4M4 10h16m-12 6 2 2 5-5"/></svg></div>
+      <div class="srv-name">Разработка контент-стратегии</div>
+      <div class="srv-desc">Анализ аудитории, конкурентов, разработка ключевых тем, частоты публикаций, структуры контента.</div>
+      <div class="srv-price"><span class="from">от</span> 15 000 ₽</div>
+      <a href="#contact" class="srv-btn">Связаться →</a>
+    </div>
+    <div class="srv dark reveal">
+      <div class="srv-num">02</div>
+      <div class="srv-ico"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 20H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3M8 9h6m-6 4h3m8-1 2 2-6 6-3 1 1-3z"/></svg></div>
+      <div class="srv-name">Создание текстового контента</div>
+      <div class="srv-desc">Написание сценариев, постов для соцсетей, блогов, пресс-релизов. Уникальный стиль бренда.</div>
+      <div class="srv-price"><span class="from">от</span> 15 000 ₽ за текст</div>
+      <a href="#contact" class="srv-btn">Связаться →</a>
+    </div>
+    <div class="srv dark reveal">
+      <div class="srv-num">03</div>
+      <div class="srv-ico"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2z"/><circle cx="12" cy="13" r="3.5"/></svg></div>
+      <div class="srv-name">Фотоконтент и визуальное оформление</div>
+      <div class="srv-desc">Проведение фотосессий или создание визуальных материалов для Instagram, сайтов и блогов.</div>
+      <div class="srv-price"><span class="from">от</span> 5 000 ₽ за серию фото</div>
+      <a href="#contact" class="srv-btn">Связаться →</a>
+    </div>
+    <div class="srv reveal">
+      <div class="srv-num">04</div>
+      <div class="srv-ico"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg></div>
+      <div class="srv-name">Монтаж и создание видеоконтента</div>
+      <div class="srv-desc">Производство и монтаж видеороликов: stories, reels, тизеры, рекламные видео для соцсетей.</div>
+      <div class="srv-price"><span class="from">от</span> 2 500 ₽ за мин. видео</div>
+      <a href="#contact" class="srv-btn">Связаться →</a>
+    </div>
+  </div>
+</section>
+
+<!-- CASES -->
+<section id="cases">
+  <div class="sec-head reveal">
+    <div>
+      <div class="sec-num">[ 03 ]</div>
+      <h2 class="sec-title">КЕЙСЫ <span class="accent">И РАБОТЫ</span></h2>
+    </div>
+    <p class="sec-desc">Избранные проекты последних лет.</p>
+  </div>
+  <div class="cases-grid">
+    <div class="case reveal"><img src="alexrecks.png" alt=""><div class="case-overlay"><div class="case-brand">Artem Alexseev</div><div class="case-cat">BEYOND CORE · 2026</div></div></div>
+    <div class="case reveal"><img src="lego.jpg" alt=""><div class="case-overlay"><div class="case-brand">Noir Studio</div><div class="case-cat">Beauty · 2024</div></div></div>
+    <div class="case reveal"><img src="velvet-photoshoot.webp" alt="Фотограф снимает модель в студии для концепта Velvet"><div class="case-overlay"><div class="case-brand">Velvet</div><div class="case-cat">Lifestyle · концепт</div></div></div>
+    <div class="case reveal">
+  <video 
+    src="b3f4d874549d0f087801d6ff34c853ae_720w.mp4" 
+    autoplay 
+    muted 
+    loop 
+    playsinline>
+  </video>
+  <div class="case-overlay">
+    <div class="case-brand">Mira Voss</div>
+    <div class="case-cat">BEYOND CORE · 2026</div>
+  </div>
+</div>
+    <div class="case reveal"><img src="niger.jpg" alt=""><div class="case-overlay"><div class="case-brand">Atelier</div><div class="case-cat">Fashion · 2023</div></div></div>
+  <div class="case reveal">
+  <video 
+    src="f6925fcc994594612d4d12b5254f0402.mp4" 
+    autoplay 
+    muted 
+    loop 
+    playsinline>
+  </video>
+  <div class="case-overlay">
+    <div class="case-brand">Luna</div>
+    <div class="case-cat">Beauty · 2023</div>
+  </div>
+</div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="faq">
+  <div class="sec-head reveal">
+    <div>
+      <div class="sec-num">[ 04 ]</div>
+      <h2 class="sec-title">FAQ <span class="accent">ВОПРОСЫ</span></h2>
+    </div>
+  </div>
+  <div class="faq-list">
+    <div class="faq-item reveal">
+      <button type="button" class="faq-q" aria-expanded="false" aria-controls="answer-1"><span>На что будет производиться контент-съёмка?</span> <span class="plus" aria-hidden="true">+</span></button>
+      <div class="faq-a" id="answer-1" inert><p>Я снимаю на профессиональную камеру Canon EOS R5 Kit и iPhone 16 Pro Max. После проведения консультации мы решим, какой вид съёмки подойдёт для вас лучше всего.</p></div>
+    </div>
+    <div class="faq-item reveal">
+      <button type="button" class="faq-q" aria-expanded="false" aria-controls="answer-2"><span>Какие услуги оплачиваются отдельно?</span> <span class="plus" aria-hidden="true">+</span></button>
+      <div class="faq-a" id="answer-2" inert><p>Трансфер, аренда студии, услуги визажиста и стилиста, покупка реквизита — всё это оплачивается отдельно по согласованию. В базовый пакет входит только работа фотографа и базовая ретушь.</p></div>
+    </div>
+    <div class="faq-item reveal">
+      <button type="button" class="faq-q" aria-expanded="false" aria-controls="answer-3"><span>Насколько я буду вовлечён в процесс работы?</span> <span class="plus" aria-hidden="true">+</span></button>
+      <div class="faq-a" id="answer-3" inert><p>Вы участвуете во всех ключевых этапах: брифинг, мудборд, утверждение локации и образа, приёмка материала. Я всегда на связи и открыта к правкам в рамках ТЗ.</p></div>
+    </div>
+    <div class="faq-item reveal">
+      <button type="button" class="faq-q" aria-expanded="false" aria-controls="answer-4"><span>Как быстро я получу готовые материалы?</span> <span class="plus" aria-hidden="true">+</span></button>
+      <div class="faq-a" id="answer-4" inert><p>Срок сдачи — от 3 до 14 рабочих дней в зависимости от объёма проекта. Срочные заказы обсуждаются индивидуально с доплатой 30%.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact">
+  <div class="sec-num" style="color:#000;opacity:.6">[ 05 ]</div>
+  <h2 class="contact-title reveal">ОСТАЛИСЬ<br>ВОПРОСЫ?</h2>
+  <p style="max-width:500px;margin:0 auto 40px;opacity:.8;font-size:16px;position:relative">Записывайтесь на бесплатную онлайн-консультацию, где я подробно разберу ваши задачи и предложу решение.</p>
+  <a href="tel:+79001234567" class="contact-phone reveal"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3H4a1 1 0 0 0-1 1c0 9 8 17 17 17a1 1 0 0 0 1-1v-3l-5-2-2 2a13 13 0 0 1-7-7l2-2z"/></svg> <span>+7 978 231 94 46</span></a>
+  <ul class="contact-socials reveal" aria-label="Социальные сети">
+    <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Telegram"><path d="m3 10 18-6-4 16-6-5-4 3v-6zm4 2L21 4m-10 11 4-5"/></svg></li>
+    <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Instagram"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.01"/></svg></li>
+    <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="WhatsApp"><path d="M12 3a9 9 0 0 0-7.9 13.3L3 21l4.8-1.2A9 9 0 1 0 12 3z"/><path d="m8 8 1.5-.5 1.4 2.8-1.1 1.1a7 7 0 0 0 2.8 2.8l1.1-1.1 2.8 1.4L16 16c-3.2 1.6-9.6-4.8-8-8z"/></svg></li>
+    <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="VK"><path d="m3 7 4 10 4-10m3 0v10m6-10-6 5 7 5"/></svg></li>
+  </ul>
+</section>
+
+<footer>
+  <div>© 2025 BEYOND CORE · ФИЛАСОВА</div>
+  <div><a href="bc-training.html">Обучение</a></div>
+</footer>
+
+<script>
+const mobileMenu = document.querySelector('.mobile-menu');
+mobileMenu.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => { mobileMenu.open = false; });
+});
+mobileMenu.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && mobileMenu.open) {
+    mobileMenu.open = false;
+    mobileMenu.querySelector('summary').focus();
+  }
+});
+
+// ===== ПОЯВЛЕНИЕ ПРИ СКРОЛЛЕ =====
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+if (!reduceMotion.matches && 'IntersectionObserver' in window) {
+  const revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.remove('is-pending');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  });
+  document.querySelectorAll('.reveal').forEach(element => {
+    element.classList.add('is-pending');
+    revealObserver.observe(element);
+  });
+}
+
+// ===== СЧЁТЧИКИ =====
+const counters=document.querySelectorAll('[data-count]');
+const cio=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const el=e.target,target=+el.dataset.count;let cur=0;
+      const step=Math.max(1,Math.ceil(target/40));
+      const t=setInterval(()=>{cur+=step;if(cur>=target){cur=target;clearInterval(t)}el.textContent=cur+'+'},30);
+      cio.unobserve(el);
+    }
+  });
+},{threshold:.5});
+counters.forEach(c=>cio.observe(c));
+
+// ===== FAQ АККОРДЕОН =====
+const questions = document.querySelectorAll('.faq-q');
+questions.forEach(question => {
+  question.addEventListener('click', () => {
+    const shouldOpen = question.getAttribute('aria-expanded') === 'false';
+    questions.forEach(button => {
+      const open = button === question && shouldOpen;
+      button.setAttribute('aria-expanded', String(open));
+      button.closest('.faq-item').classList.toggle('open', open);
+      document.getElementById(button.getAttribute('aria-controls')).inert = !open;
+    });
+  });
+});
+</script>
+</body>
+</html>
