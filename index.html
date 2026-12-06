@@ -45,7 +45,8 @@ button{font-family:inherit}
   display:flex;align-items:center;justify-content:space-between;gap:16px;
   background:var(--bg);border-bottom:1px solid rgba(255,255,255,.1);
 }
-.logo{font-family:var(--heading);font-weight:900;font-size:clamp(11px,1.3vw,14px);letter-spacing:.04em}
+.logo{font-family:var(--fd);font-weight:900;font-size:clamp(10px,1.15vw,15px);letter-spacing:-.02em;line-height:1.15;white-space:nowrap}
+.logo .logo-outline{color:#fff;-webkit-text-fill-color:transparent;-webkit-text-stroke:.075em #fff}
 .logo span{color:var(--accent)}
 .nav-links{display:flex;align-items:center;gap:clamp(12px,2.1vw,30px)}
 .nav-links a,.mobile-menu a{
@@ -359,7 +360,7 @@ footer a{color:var(--accent)}
 
 <!-- NAV -->
 <nav class="nav" aria-label="Навигация по портфолио">
-  <a class="logo" href="#" aria-label="Филасова, начало страницы">ФИЛА<span>СОВА</span></a>
+  <a class="logo" href="#" aria-label="Филасова, начало страницы"><span class="logo-outline">ФИЛА</span><span>СОВА</span></a>
   <div class="nav-links">
     <a href="#about">Обо мне</a>
     <a href="#services">Услуги</a>

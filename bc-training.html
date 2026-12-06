@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700;800;900&family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-@font-face{font-family:'';src:url('akony-bold.woff2') format('woff2'),url('akony-bold.woff') format('woff');font-display:optional}
+@font-face{font-family:'akony-bold';src:url('akony-bold.woff2') format('woff2'),url('akony-bold.woff') format('woff');font-display:swap}
 *{margin:0;padding:0;box-sizing:border-box}
 :root{
   --bg:#0a0a0a;--bg2:#111111;--accent:#c8ff00;--accent-dim:rgba(200,255,0,.15);
@@ -27,7 +27,8 @@ img{max-width:100%;display:block}
 .cursor-ring.hover{width:60px;height:60px;border-color:#fff;background:rgba(200,255,0,.08)}
 
 .nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:22px 40px;display:flex;align-items:center;justify-content:space-between;mix-blend-mode:difference}
-.logo{font-family:var(--fd);font-weight:900;font-size:14px;letter-spacing:2px;text-transform:uppercase}
+.logo{font-family:var(--fd);font-weight:900;font-size:clamp(10px,1.15vw,15px);letter-spacing:-.02em;line-height:1.15;white-space:nowrap}
+.logo .logo-outline{color:#fff;-webkit-text-fill-color:transparent;-webkit-text-stroke:.075em #fff}
 .logo span{color:var(--accent)}
 .nav-links{display:flex;gap:28px}
 .nav-links a{font-size:14px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;position:relative;padding:4px 0}
@@ -201,7 +202,6 @@ section[id]{scroll-margin-top:76px}
 }
 @media (max-width:520px){
   .nav{padding:10px 16px;gap:10px;background:var(--bg);mix-blend-mode:normal}
-  .logo{font-family:'Unbounded',var(--fb);font-size:12px;letter-spacing:.04em}
   .nav-cta{padding:12px 10px;white-space:nowrap;letter-spacing:.02em}
   section,.contact,footer{padding-inline:16px}
   .training-hero{padding-inline:16px}
@@ -226,7 +226,7 @@ section[id]{scroll-margin-top:76px}
 <div class="cursor-ring" id="cRing"></div>
 
 <nav class="nav">
-  <a href="index.html" class="logo">ФИЛА<span>СОВА</span></a>
+  <a href="index.html" class="logo"><span class="logo-outline">ФИЛА</span><span>СОВА</span></a>
   <div class="nav-links">
     <a href="index.html#about">Обо мне</a>
     <a href="index.html#services">Услуги</a>
