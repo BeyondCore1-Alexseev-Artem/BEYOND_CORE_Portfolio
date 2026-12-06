@@ -23,8 +23,12 @@ form .consent input{accent-color:var(--gold);flex:none}
 .compare-line .mn-icon{width:19px;height:19px}
 @media(max-width:760px){
   .work-grid{grid-template-columns:minmax(0,1fr)}
-  .compare{width:100%;max-width:540px;height:auto;aspect-ratio:1;margin-inline:auto}
-  .compare[data-look="classic"]{aspect-ratio:3/4}
+  .compare{width:100%;max-width:540px;height:auto;aspect-ratio:7/10;margin-inline:auto}
+  .compare:not([data-look]),.compare[data-look="transformation"]{--before-focus:37% 70%;--after-focus:39% 40%;--portrait-height:106%}
+  .compare[data-look="image-change"]{--before-focus:58% 64%;--after-focus:52% 50%;--portrait-height:104%}
+  .compare .before-photo{background-position:var(--before-focus,center)}
+  .compare .after-photo{background-position:var(--after-focus,center)}
+  .compare .compare-photo{background-size:auto var(--portrait-height,100%)}
   .compare-label{bottom:12px;padding:8px 11px}
   .before-label{left:12px}
   .after-label{right:12px}
