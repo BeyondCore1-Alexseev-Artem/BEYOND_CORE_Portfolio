@@ -2,3 +2,32 @@
 @media(max-width:1100px){.header nav{gap:14px}.header nav a{font-size:10px}.equipment{gap:5%}.equipment-copy h2{font-size:45px}.equipment-photo img{height:620px}.look-card>img{height:330px}.reviews-grid{gap:15px}.review-card{padding:25px 20px}.salon-notes{gap:25px}}
 @media(max-width:760px){.salon img{height:360px}.salon figcaption{font-size:6px;gap:20px}.salon-notes{grid-template-columns:1fr;gap:28px;margin-top:35px}.salon-notes h3{margin:10px 0}.salon-notes p{max-width:none}.equipment{grid-template-columns:1fr;gap:35px}.equipment-photo img{height:350px}.equipment-copy h2{font-size:45px}.equipment-copy .eyebrow{font-size:7px}.catalog-grid{grid-template-columns:repeat(2,1fr);gap:35px 17px}.look-card>img{height:290px}.look-meta h3{font-size:28px}.look-meta>p{font-size:10px;min-height:90px}.look-meta>span{font-size:6px;letter-spacing:1px}.look-meta .text-link{font-size:9px;gap:10px}.catalog-filters{gap:8px}.catalog-filters button{font-size:9px;padding:8px 12px}.process-grid{grid-template-columns:1fr;gap:38px}.process figure img{height:420px}.process h3{font-size:34px}.expert{grid-template-columns:1fr;gap:40px}.expert blockquote{font-size:28px}.reviews-grid{grid-template-columns:1fr}.review-card{padding:27px}.review-author small{font-size:9px}.review-card blockquote{font-size:13px}.review-disclosure{font-size:9px}.service .duration{display:none}.service .price{font-size:19px;text-align:right}.review-quote{font-size:60px}.master-expertise{font-size:10px!important}}
 @media(max-width:480px){.catalog-grid{grid-template-columns:1fr;gap:38px}.look-card>img{height:460px}.look-meta h3{font-size:35px}.look-meta>p{min-height:0;font-size:11px;max-width:none}.look-meta>span{font-size:7px}.look-meta .text-link{font-size:11px}.salon img{height:300px}.equipment-photo img{height:320px}.process figure img{height:390px}.form-row{grid-template-columns:1fr}.salon figcaption span:last-child{max-width:135px;text-align:right}}
+
+/* Maison Noir interface symbols and portrait comparison */
+.mn-icon-sprite{position:absolute;overflow:hidden;pointer-events:none}
+.mn-icon{width:1.15em;height:1.15em;display:inline-block;vertical-align:-.18em;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.header-book .mn-icon,.hero-bottom .mn-icon,.text-link .mn-icon,.service-arrow,.marquee i,.large-star,.footer-bottom .mn-icon{color:var(--gold)}
+.header-book,.gold-button,.text-link,.hero-bottom a,.quiz-next{align-items:center}
+.service-arrow .mn-icon{width:16px;height:16px;vertical-align:middle}
+.menu-button{color:var(--gold);line-height:1}
+.menu-button .mn-icon:last-child,.menu-button[aria-expanded="true"] .mn-icon:first-child{display:none}
+.menu-button[aria-expanded="true"] .mn-icon:last-child{display:inline-block}
+button[data-master] .mn-icon,.dialog-close .mn-icon{vertical-align:middle}
+form .consent input{accent-color:var(--gold);flex:none}
+.compare{cursor:ew-resize;touch-action:pan-y;user-select:none;isolation:isolate}
+.compare-photo{background-position:center center}
+.compare-label{border:1px solid var(--line);color:var(--white);cursor:pointer;min-height:44px}
+.compare-label:hover,.compare-label:focus-visible{border-color:var(--gold);color:var(--gold)}
+.compare-line{left:clamp(0px,var(--split),100%)}
+.compare-line>span{box-shadow:0 2px 12px #0006}
+.compare-line .mn-icon{width:19px;height:19px}
+@media(max-width:760px){
+  .work-grid{grid-template-columns:minmax(0,1fr)}
+  .compare{width:100%;max-width:540px;height:auto;aspect-ratio:1;margin-inline:auto}
+  .compare[data-look="classic"]{aspect-ratio:3/4}
+  .compare-label{bottom:12px;padding:8px 11px}
+  .before-label{left:12px}
+  .after-label{right:12px}
+  .work-switcher{justify-content:center;gap:6px;flex-wrap:wrap}
+  .work-switcher button{min-height:44px;padding:8px 10px;border:1px solid var(--line);text-align:center}
+}
