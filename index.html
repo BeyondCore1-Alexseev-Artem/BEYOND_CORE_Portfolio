@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700;800;900&family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-@font-face{font-family:'akony-bold';src:url('akony-bold.woff2') format('woff2'),url('akony-bold.woff') format('woff');font-display:optional}
+@font-face{font-family:'akony-bold';src:url('akony-bold.woff2') format('woff2'),url('akony-bold.woff') format('woff');font-display:swap}
 *{margin:0;padding:0;box-sizing:border-box}
 :root{
   --bg:#0a0a0a;
@@ -68,6 +68,7 @@ button{font-family:inherit}
   display:grid;
   grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);
   gap:clamp(24px,5vw,72px);
+  overflow:clip;
   align-items:center;
   position:relative;
 }
@@ -165,7 +166,7 @@ button{font-family:inherit}
 section{padding:var(--section-space) var(--edge);position:relative}
 .sec-head{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:50px;flex-wrap:wrap;gap:20px}
 .sec-num{font-family:var(--heading);font-size:13px;color:var(--accent);letter-spacing:3px;margin-bottom:12px}
-.sec-title{font-family:var(--heading);font-weight:900;font-size:clamp(28px,5.6vw,76px);line-height:1.08;letter-spacing:-.05em;text-transform:uppercase;overflow-wrap:anywhere;text-wrap:balance}
+.sec-title{font-family:var(--fd);font-weight:900;font-size:clamp(23px,4.35vw,62px);line-height:1.18;letter-spacing:-.035em;text-transform:uppercase;overflow-wrap:anywhere;text-wrap:balance}
 .sec-title .accent{color:var(--accent)}
 .sec-desc{max-width:420px;color:var(--muted);font-size:15px;line-height:1.6}
 
@@ -183,7 +184,7 @@ section{padding:var(--section-space) var(--edge);position:relative}
   font-family:var(--heading);font-size:10px;letter-spacing:.08em;
   color:var(--accent);background:rgba(0,0,0,.6);padding:6px 12px;border-radius:6px;
 }
-.about-text h3{font-family:var(--heading);font-size:clamp(22px,3.2vw,42px);font-weight:800;line-height:1.18;margin-bottom:24px;text-transform:uppercase;overflow-wrap:anywhere;text-wrap:pretty}
+.about-text h3{font-family:var(--fd);font-size:clamp(17px,2.55vw,34px);font-weight:800;line-height:1.3;margin-bottom:24px;text-transform:uppercase;overflow-wrap:anywhere;text-wrap:pretty}
 .about-text h3 em{font-style:normal;color:var(--accent)}
 .about-text p{color:var(--muted);font-size:15px;line-height:1.7;margin-bottom:16px}
 .about-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,2vw,20px);margin-top:36px;padding-top:36px;border-top:1px solid rgba(255,255,255,.1)}
@@ -209,7 +210,7 @@ section{padding:var(--section-space) var(--edge);position:relative}
   display:grid;place-items:center;background:rgba(0,0,0,.07);
 }
 .srv.dark .srv-ico{background:var(--accent-dim);color:var(--accent)}
-.srv-name{font-family:var(--heading);font-weight:800;font-size:clamp(16px,2.15vw,24px);text-transform:uppercase;margin-bottom:14px;line-height:1.25;overflow-wrap:anywhere;text-wrap:pretty}
+.srv-name{font-family:var(--fd);font-weight:800;font-size:clamp(13px,1.8vw,22px);max-width:100%;text-transform:uppercase;margin-bottom:14px;line-height:1.3;overflow-wrap:anywhere;text-wrap:pretty}
 .srv-desc{font-size:15px;line-height:1.55;opacity:.78;margin-bottom:24px}
 .srv-price{font-family:var(--heading);font-weight:900;font-size:clamp(15px,2.2vw,25px);margin-top:auto;margin-bottom:20px;line-height:1.4}
 .srv-price .from{font-family:var(--fb);font-size:12px;font-weight:700;opacity:.72;text-transform:uppercase;margin-right:.35em}
@@ -237,7 +238,7 @@ section{padding:var(--section-space) var(--edge);position:relative}
   padding:clamp(10px,2.6vw,24px);display:flex;flex-direction:column;justify-content:flex-end;
   pointer-events:none;
 }
-.case-brand{font-family:var(--heading);font-size:clamp(11px,2vw,22px);font-weight:800;text-transform:uppercase;margin-bottom:4px;overflow-wrap:anywhere}
+.case-brand{font-family:var(--fd);font-size:clamp(10px,1.65vw,20px);font-weight:800;text-transform:uppercase;margin-bottom:4px;overflow-wrap:anywhere}
 .case-cat{font-size:clamp(10px,1.4vw,12px);color:var(--accent);letter-spacing:.06em;text-transform:uppercase}
 /* Видео в кейсах — центрирование и заполнение */
 .case video {
@@ -287,7 +288,7 @@ section{padding:var(--section-space) var(--edge);position:relative}
   content:'';position:absolute;inset:0;
   background:radial-gradient(circle at 30% 50%,rgba(255,255,255,.2),transparent 50%);
 }
-.contact-title{font-family:var(--heading);font-weight:900;font-size:clamp(29px,9vw,110px);line-height:1.04;letter-spacing:-.05em;text-transform:uppercase;margin-bottom:30px;position:relative}
+.contact-title{font-family:var(--fd);font-weight:900;font-size:clamp(22px,6.85vw,98px);line-height:1.14;letter-spacing:-.035em;text-transform:uppercase;margin-bottom:30px;position:relative}
 .contact-phone{
   display:inline-flex;align-items:center;justify-content:center;gap:10px;max-width:100%;
   padding:clamp(12px,3vw,20px) clamp(14px,4vw,36px);border-radius:99px;
