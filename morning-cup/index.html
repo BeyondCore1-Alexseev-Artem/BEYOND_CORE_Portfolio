@@ -48,6 +48,8 @@
     </section>
   </div>
 
+  <aside class="ticker" id="ticker" hidden aria-label="Объявление кофейни"><div class="ticker-window"><div class="ticker-track"><span id="ticker-text"></span><span id="ticker-copy" aria-hidden="true"></span></div></div><button type="button" class="ticker-toggle" aria-pressed="false">Пауза</button></aside>
+  <div id="season-effect" class="season-effect" aria-hidden="true"></div>
   <main>
     <section class="section wrap feature" aria-labelledby="feature-title">
       <div class="feature-copy reveal">
@@ -86,7 +88,8 @@
         <button type="button" data-category="drinks" aria-pressed="false" aria-controls="food-grid">Напитки</button>
         <button type="button" data-category="bakery" aria-pressed="false" aria-controls="food-grid">Выпечка</button>
       </div>
-      <div class="products" id="food-grid"></div>
+      <div class="menu-tools reveal"><label>Поиск<input id="menu-search" type="search" placeholder="Например, латте"></label><label>Цена<select id="menu-sort"><option value="">По умолчанию</option><option value="low">Сначала дешевле</option><option value="high">Сначала дороже</option><option value="discount">Со скидкой</option></select></label></div>
+      <div class="products" id="food-grid"></div><p id="menu-empty" class="demo-note" hidden>По этому запросу ничего не нашлось.</p>
       <noscript><p>Для фильтров меню и корзины включите JavaScript.</p></noscript>
     </div></section>
 
@@ -95,10 +98,25 @@
       <div class="products cup-grid" id="cup-grid"></div>
     </section>
 
+    <section class="section wrap" id="promotions" hidden><div class="section-title"><h2>Акции и розыгрыши</h2></div><div class="campaign-grid" id="campaign-grid"></div></section>
     <section class="section wrap" id="delivery">
       <div class="delivery-panel reveal"><div><p class="eyebrow"><svg class="icon"><use href="#i-box"/></svg> Доставка</p><h2>Завтрак с собой</h2><p>Соберите завтрак и напитки в корзине. В этой версии онлайн-оплата и доставка недоступны.</p></div><button class="button button-light" type="button" data-open-basket>Открыть корзину <svg class="icon"><use href="#i-arrow"/></svg></button></div>
     </section>
 
+    <section class="section wrap" id="requests" hidden>
+      <div class="request-panel"><div class="section-title"><h2>Оставить заявку</h2><p id="request-subtitle">Оставьте контакт, чтобы кофейня могла ответить.</p></div>
+      <form class="request-form" id="request-form">
+        <label>Имя<input name="name" autocomplete="given-name" required maxlength="80"></label>
+        <label>Телефон или email<input name="contact" required minlength="5" maxlength="100"></label>
+        <label>Сообщение<textarea name="message" rows="3" maxlength="700"></textarea></label>
+        <label hidden>Сайт<input name="website" tabindex="-1" autocomplete="off"></label>
+        <label class="request-check"><input name="consent" type="checkbox" required> Согласен, чтобы кофейня использовала мой контакт для ответа на заявку.</label>
+        <button class="button button-dark" type="submit">Отправить заявку</button>
+        <p id="request-status" role="status"></p>
+        <button class="text-button" id="request-reset" type="button" hidden>Оставить обычную заявку</button>
+      </form>
+      </div>
+    </section>
     <section class="section wrap contacts" id="contacts">
       <div class="reveal">
         <p class="eyebrow">Контакты и как добраться</p><h2>Приходите к нам</h2>
@@ -113,7 +131,7 @@
   <footer class="footer"><div class="wrap footer-inner">
     <a class="brand" href="#top" aria-label="Утро в Чашке, на главную"><svg class="icon"><use href="#i-cup"/></svg><span>Утро в<br>Чашке</span></a>
     <div class="footer-socials" aria-label="Социальные сети"><a href="https://t.me/beyondcore_webdev_bot">Telegram · BEYOND CORE</a><a href="https://vk.com/share.php?url=https%3A%2F%2Fbeyondcore1-alexseev-artem.github.io%2FBEYOND_CORE_Portfolio%2Fmorning-cup%2F">Поделиться ВКонтакте</a></div>
-    <div><p>© <span id="year">2026</span> Утро в Чашке</p><button class="text-button" type="button" id="open-storage">Данные в браузере</button></div>
+    <div><p>© <span id="year">2026</span> Утро в Чашке</p><button class="text-button" type="button" id="open-storage">Данные в браузере</button><br><a class="text-button" href="https://morning-cup-bc.middlepaint1.chatgpt.site/admin">Вход для владельца</a></div>
   </div></footer>
 
   <dialog class="basket-panel" id="basket" aria-labelledby="basket-title">
@@ -126,7 +144,7 @@
   </dialog>
   <dialog class="storage-panel" id="storage" aria-labelledby="storage-title">
     <div class="dialog-heading"><h2 id="storage-title">Данные в браузере</h2><button class="icon-button" type="button" data-close-dialog aria-label="Закрыть"><svg class="icon"><use href="#i-close"/></svg></button></div>
-    <p>В браузере хранятся только позиции вашей корзины. Сайт не использует аналитические и рекламные cookie. Хостинг GitHub Pages может обрабатывать IP-адрес для безопасности.</p>
+    <p>В браузере хранятся только позиции вашей корзины. Сайт не использует аналитические и рекламные cookie. Хостинг GitHub Pages может обрабатывать IP-адрес для безопасности. Если вы отправите заявку, её контакт и сообщение сохранит CRM кофейни для ответа. Доступ к ним есть у владельца панели управления.</p>
     <button type="button" class="button button-dark" id="clear-storage">Очистить корзину</button>
     <p id="storage-status" role="status"></p>
   </dialog>
@@ -135,7 +153,7 @@
   <template id="product-template"><article class="product"><div class="product-image"><img loading="lazy" decoding="async" alt=""></div><div class="product-copy"><h3></h3><p></p><div class="product-bottom"><strong></strong><button class="button button-outline" type="button">В корзину <svg class="icon"><use href="#i-plus"/></svg></button></div></div></article></template>
   <script>
     (() => {
-      const inventory = [
+      let inventory = [
         ['pancake','breakfast','Панкейк с бананом и шоколадом','Пышные панкейки, банан и тёплый шоколадный соус.',390],
         ['waffle','breakfast','Вафля с ягодами','Хрустящая бельгийская вафля со свежими ягодами.',420],
         ['americano','drinks','Американо','Эспрессо с горячей водой.',220],
@@ -149,7 +167,11 @@
         ['cup-warmth','cups','Стакан «Тепло» 450 мл','Карамельный оттенок. Для горячих и холодных напитков.',550],
         ['cup-comfort','cups','Стакан «Уют» 500 мл','Шоколадный оттенок. Самый вместительный в серии.',580]
       ];
+      const apiOrigin = 'https://morning-cup-bc.middlepaint1.chatgpt.site';
       const items = new Map(inventory.map((entry) => [entry[0],entry]));
+      let foodCategory = 'all';
+      let requestCampaign = '';
+      let requestId = '';
       const key = 'beyondcore.morningcup.cart.v1';
       const basket = document.querySelector('#basket');
       const list = document.querySelector('#basket-items');
@@ -173,11 +195,26 @@
 
       function renderProducts(container, category) {
         const fragment = document.createDocumentFragment();
-        for (const [id, group, name, description, cost] of inventory) {
-          if (category === 'all' ? group === 'cups' : group !== category) continue;
+        let selection = inventory.filter(([,group]) => category === 'all' ? group !== 'cups' : group === category);
+        if (container === foodGrid) {
+          const term = document.querySelector('#menu-search').value.toLowerCase().trim();
+          const order = document.querySelector('#menu-sort').value;
+          selection = selection.filter((item) => (!term || (item[2]+' '+item[3]).toLowerCase().includes(term)) && (order !== 'discount' || item[6] > item[4]));
+          if (order === 'low') selection.sort((a,b) => a[4]-b[4]);
+          if (order === 'high') selection.sort((a,b) => b[4]-a[4]);
+          document.querySelector('#menu-empty').hidden = selection.length > 0;
+        }
+        for (const [id, group, name, description, cost, photo, originalCost] of selection) {
           const card = template.content.cloneNode(true);
-          card.querySelector('img').src = 'assets/' + id + '.webp';
-          if (group === 'cups') {
+          card.querySelector('img').src = photo || 'assets/' + id + '.webp';
+          card.querySelector('img').addEventListener('error', (event) => {
+            const image = event.target;
+            if (image.getAttribute('src') !== 'assets/cup.svg') {
+              image.src = 'assets/cup.svg';
+              image.classList.add('photo-fallback');
+            }
+          },{once:true});
+          if (group === 'cups' && /^cup-(morning|steam|warmth|comfort)$/.test(id)) {
             const image = card.querySelector('.product-image');
             image.classList.add(id);
             const mark = document.querySelector('#cup-print').content.cloneNode(true);
@@ -185,7 +222,13 @@
           }
           card.querySelector('h3').textContent = name;
           card.querySelector('p').textContent = description;
-          card.querySelector('strong').textContent = price.format(cost);
+          const displayedPrice = card.querySelector('strong');
+          displayedPrice.textContent = price.format(cost);
+          if (originalCost > cost) {
+            const old = document.createElement('del');
+            old.textContent = price.format(originalCost);
+            displayedPrice.prepend(old);
+          }
           const button = card.querySelector('button');
           button.dataset.add = id;
           button.setAttribute('aria-label','В корзину: ' + name);
@@ -257,7 +300,8 @@
         const button = event.target.closest('[data-category]');
         if (!button || button.getAttribute('aria-pressed') === 'true') return;
         for (const option of document.querySelectorAll('[data-category]')) option.setAttribute('aria-pressed',String(option === button));
-        renderProducts(foodGrid,button.dataset.category);
+        foodCategory = button.dataset.category;
+        renderProducts(foodGrid,foodCategory);
       });
 
       document.addEventListener('click',(event) => {
@@ -295,6 +339,112 @@
         updateCart();
         document.querySelector('#storage-status').textContent = 'Корзина очищена.';
       });
+
+      document.querySelector('#menu-search').addEventListener('input', () => renderProducts(foodGrid,foodCategory));
+      document.querySelector('#menu-sort').addEventListener('change', () => renderProducts(foodGrid,foodCategory));
+
+      function applySeason(season) {
+        if (!['summer','autumn','winter','spring'].includes(season)) return;
+        document.body.dataset.season = season;
+        const effect = document.querySelector('#season-effect');
+        effect.replaceChildren();
+        if (season === 'summer' || motion.matches) return;
+        for (let i=0;i<9;i++) {
+          const flake = document.createElement('i');
+          flake.setAttribute('style','--x:'+((13+i*29)%100)+'%;--delay:-'+(2.4*i)+'s;--speed:'+(16+(i*7)%11)+'s');
+          effect.append(flake);
+        }
+      }
+      function openRequest(campaign,title) {
+        requestCampaign=campaign;
+        requestId='';
+        document.querySelector('#request-subtitle').textContent=title ? 'Участие в розыгрыше «'+title+'».' : 'Оставьте контакт, чтобы кофейня могла ответить.';
+        document.querySelector('#request-reset').hidden=!campaign;
+        document.querySelector('#request-status').textContent='';
+        document.querySelector('#requests').scrollIntoView();
+        document.querySelector('#request-form [name=name]').focus({preventScroll:true});
+      }
+      document.querySelector('#request-reset').addEventListener('click',()=>openRequest('',''));
+      document.querySelector('#request-form').addEventListener('submit',async (event) => {
+        event.preventDefault();
+        const form=event.currentTarget;
+        const submit=form.querySelector('button[type=submit]');
+        const status=document.querySelector('#request-status');
+        const fields=Object.fromEntries(new FormData(form));
+        requestId ||= crypto.randomUUID();
+        submit.disabled=true;
+        status.textContent='Отправляем заявку…';
+        try{
+          const response=await fetch(apiOrigin+'/api/leads',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...fields,id:requestId,campaign:requestCampaign,consent:fields.consent==='on'})});
+          const result=await response.json();
+          if(!response.ok) throw new Error(result.error||'Не удалось отправить заявку.');
+          status.textContent='Заявка принята. Мы свяжемся с вами.';
+          form.reset();
+          requestId='';
+        }catch(error){status.textContent=error.message==='Failed to fetch'?'Сервис временно недоступен. Попробуйте позже.':error.message;}
+        finally{submit.disabled=false;}
+      });
+      function applyCatalog(data) {
+        if (!Array.isArray(data.products) || !data.settings) return;
+        inventory = data.products.map(({id,group,name,description,cost,image,discount})=>[id,group,name,description,Math.max(1,Math.round(cost*(1-(discount||0)/100))),image||'assets/cup.svg',cost]);
+        items.clear();
+        for (const item of inventory) items.set(item[0],item);
+        for (const id of cart.keys()) if (!items.has(id)) cart.delete(id);
+        const feature=document.querySelector('.feature');
+        feature.hidden=!items.has('pancake');
+        if(!feature.hidden){
+          feature.querySelector('h2').textContent=items.get('pancake')[2];
+          feature.querySelector('.feature-copy>p:not(.eyebrow)').textContent=items.get('pancake')[3];
+          feature.querySelector('.feature-actions strong').textContent=price.format(items.get('pancake')[4]);
+        }
+        renderProducts(foodGrid,foodCategory);
+        renderProducts(document.querySelector('#cup-grid'),'cups');
+        updateCart();
+        applySeason(data.settings.season);
+        document.querySelector('#ticker').hidden=!data.settings.ticker;
+        for(const target of ['#ticker-text','#ticker-copy']) document.querySelector(target).textContent=data.settings.ticker||'';
+        const requestEnabled=data.settings.acceptLeads===true;
+        document.querySelector('#requests').hidden=!requestEnabled;
+        const campaigns=data.campaigns||[];
+        document.querySelector('#promotions').hidden=!campaigns.length;
+        const grid=document.querySelector('#campaign-grid');
+        for(const item of campaigns){
+          const card=document.createElement('article');
+          card.className='campaign';
+          const title=document.createElement('h3');
+          title.textContent=item.title;
+          const body=document.createElement('p');
+          body.textContent=item.body;
+          card.append(title,body);
+          if(item.end){
+            const date=document.createElement('small');
+            date.textContent='До '+item.end.split('-').reverse().join('.');
+            card.append(date);
+          }
+          if(item.kind==='giveaway' && requestEnabled){
+            const button=document.createElement('button');
+            button.type='button';button.className='button button-dark';button.textContent='Участвовать';
+            button.addEventListener('click',()=>openRequest(item.id,item.title));
+            card.append(button);
+          } else if(item.url) {
+            const link=document.createElement('a');
+            link.href=item.url;link.className='button button-outline';link.textContent='Подробнее';
+            card.append(link);
+          }
+          grid.append(card);
+        }
+        if(data.settings.loyaltyRate > 0 && requestEnabled){
+          const intro=document.querySelector('#delivery .delivery-panel p:not(.eyebrow)');
+          intro.textContent='Соберите завтрак в корзине. В кофейне можно получать '+data.settings.loyaltyRate+'% от покупок бонусами. Онлайн-оплата не подключена.';
+        }
+      }
+      document.querySelector('.ticker-toggle').addEventListener('click',(event)=>{
+        const paused=document.querySelector('#ticker').classList.toggle('paused');
+        event.target.setAttribute('aria-pressed',String(paused));
+        event.target.textContent=paused?'Продолжить':'Пауза';
+      });
+      fetch(apiOrigin+'/api/catalog',{signal:AbortSignal.timeout(6000)}).then(response => response.ok ? response.json() : null)
+        .then(data => {if(data) applyCatalog(data);}).catch(()=>{ /* Статическое меню остаётся доступным. */ });
 
       const navButton = document.querySelector('.mobile-nav');
       const nav = document.querySelector('.navigation');

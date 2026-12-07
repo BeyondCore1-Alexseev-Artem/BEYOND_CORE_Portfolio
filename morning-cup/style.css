@@ -149,3 +149,26 @@ dialog::backdrop{background:#31252099}
   .hero::before{background:linear-gradient(90deg,#ebd1b6 0%,#ebd1b6 11%,#ebd1b6f5 26%,#ebd1b6d6 38%,#e9cbb680 49%,transparent 66%)}
   .hero h1{font-size:clamp(3.55rem,7.15vw,6.45rem)}
 }
+.ticker{display:flex;align-items:center;gap:.8rem;background:var(--ink);color:var(--paper);min-height:44px;padding:.3rem max(1rem,env(safe-area-inset-right))}
+.ticker-window{min-width:0;flex:1;overflow:hidden}.ticker-track{display:flex;width:max-content;animation:tick 24s linear infinite}.ticker-track span{min-width:420px;white-space:nowrap;padding-inline:1rem}
+.ticker.paused .ticker-track,.ticker:is(:hover,:focus-within) .ticker-track{animation-play-state:paused}
+.ticker-toggle{border:1px solid currentColor;border-radius:20px;background:none;color:inherit;padding:.27rem .75rem;min-height:36px;font-size:.81rem}
+@keyframes tick{to{transform:translateX(-50%)}}
+.menu-tools,.campaign-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.9rem;margin-bottom:1.15rem}
+.menu-tools label,.request-form label{display:grid;gap:.4rem;font-size:.89rem}
+.menu-tools :is(input,select),.request-form :is(input:not([type=checkbox]),textarea){background:var(--paper);font:inherit;color:inherit;border:1px solid var(--tan);border-radius:.7rem;min-height:44px;padding:.65rem .8rem;width:100%}
+.product-bottom del{display:block;color:var(--cocoa);font:400 .78rem var(--body)}
+.product-image img.photo-fallback{padding:32%;background:var(--cream)}
+.campaign,.request-panel{border:1px solid var(--line);border-radius:var(--radius);background:var(--cream);padding:clamp(1rem,4vw,2.4rem)}
+.campaign{display:grid;gap:.7rem;justify-items:start}.campaign p{white-space:pre-wrap;overflow-wrap:anywhere}
+.request-form{display:grid;gap:.8rem;max-width:37rem}.request-form .request-check{display:flex;align-items:flex-start;gap:.5rem}.request-form button{justify-self:start}
+.season-effect{pointer-events:none;position:fixed;inset:0;z-index:3;overflow:hidden}
+.season-effect i{position:absolute;left:var(--x);width:.62rem;height:.42rem;opacity:.34;transform:translateY(-1rem);animation:drift var(--speed) var(--delay) linear infinite}
+body[data-season=autumn]{--paper:#f5eee7;--cream:#eadbd0;--tan:#ab815f}
+body[data-season=autumn] .season-effect i{border-radius:85% 12%;background:#a46335}
+body[data-season=winter]{--paper:#f7f4f1;--cream:#e9e9e8;--tan:#8b9296}
+body[data-season=winter] .season-effect i{width:.32rem;height:.32rem;border-radius:50%;background:#fff;box-shadow:0 0 3px #8099b4}
+body[data-season=spring]{--paper:#f5f2eb;--cream:#e8e8d9;--tan:#8e9472}
+body[data-season=spring] .season-effect i{border-radius:85% 30%;background:#ca8390}
+@keyframes drift{from{transform:translate(0,-2vh) rotate(0)}to{transform:translate(48px,104vh) rotate(260deg)}}
+@media(prefers-reduced-motion:reduce){.season-effect,.ticker-toggle,#ticker-copy{display:none!important}.ticker-track{animation:none}.ticker-track span{white-space:normal;min-width:0;padding:0}}
