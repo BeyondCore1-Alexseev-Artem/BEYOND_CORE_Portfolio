@@ -156,3 +156,13 @@ header .brand span { letter-spacing: .12em; }
   .property-card .card-line { flex-wrap: wrap; }
   .property-card .card-line h3 { font-size: clamp(12px, 4vw, 17px); }
 }
+
+.scene-wrap.model-ready[data-mode="model"]::after {
+  display: block;
+  background: #637a78 url("assets/como-backplate.webp") 50% 49% / cover no-repeat;
+  z-index: -1;
+}
+.scene-wrap.model-ready.is-night[data-mode="model"]::after {
+  filter: brightness(.54) saturate(.72) hue-rotate(11deg);
+}
+.model-ready[data-mode="model"] #scene { z-index: 1; }

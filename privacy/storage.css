@@ -1,0 +1,66 @@
+.privacy-notice[hidden] { display: none; }
+.privacy-notice, .privacy-dialog {
+  box-sizing: border-box;
+  color: #eeefe7;
+  background: #222820;
+  border: 1px solid #6f7868;
+  border-radius: 15px;
+  box-shadow: 0 12px 40px #13191348;
+  font: normal 15px / 1.5 system-ui, sans-serif;
+  letter-spacing: normal;
+  text-align: left;
+}
+.privacy-notice {
+  display: flex;
+  align-items: flex-end;
+  gap: 18px;
+  position: fixed;
+  z-index: 980;
+  bottom: max(14px, env(safe-area-inset-bottom));
+  left: 14px;
+  max-width: min(665px, calc(100vw - 28px));
+  padding: 14px 16px;
+}
+.privacy-notice p, .privacy-dialog p { margin: 4px 0 8px; color: #dde0d6; font: inherit; }
+.privacy-notice a, .privacy-dialog a { color: #e6efa6; text-decoration: underline; text-underline-offset: .15em; }
+.privacy-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.privacy-notice .privacy-actions { flex-shrink: 0; }
+.privacy-actions button, .privacy-footer button, .privacy-page button {
+  appearance: none;
+  cursor: pointer;
+  min-height: 44px;
+  margin: 0;
+  padding: 8px 13px;
+  outline-offset: 3px;
+  background: transparent;
+  color: inherit;
+  border: 1px solid #929a83;
+  border-radius: 9px;
+  font: inherit;
+}
+.privacy-actions .privacy-confirm { background: #e0e9a1; border-color: #e0e9a1; color: #242a1e; font-weight: 650; }
+.privacy-dialog { position: fixed; margin: auto; width: min(505px, 94vw); max-height: 90dvh; padding: 22px; inset: 0; }
+.privacy-dialog::backdrop { background: #1b221dab; }
+.privacy-dialog h2 { margin: 0 0 12px; color: inherit; font: 650 24px / 1.2 system-ui, sans-serif; letter-spacing: normal; }
+.privacy-dialog .privacy-status { margin-top: 6px; }
+.privacy-footer {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 15px 5% 21px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 13px 18px;
+  color: inherit;
+  font: 14px / 1.4 system-ui, sans-serif;
+}
+.privacy-footer a, .privacy-page a { color: inherit; text-decoration: underline; text-underline-offset: .16em; }
+.privacy-page { background: #f4f3ed; color: #182017; margin: 0; font: 16px / 1.65 system-ui, sans-serif; }
+.privacy-page main { margin: auto; max-width: 760px; padding: clamp(24px, 5vw, 65px); }
+.privacy-page h1, .privacy-page h2 { line-height: 1.18; }
+.privacy-page h1 { font-size: clamp(30px, 6vw, 52px); }
+.privacy-page .privacy-actions { margin-top: 24px; }
+@media (max-width: 620px) {
+  .privacy-notice { display: grid; gap: 9px; font-size: 13px; }
+  .privacy-notice p { margin-bottom: 5px; }
+}

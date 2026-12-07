@@ -219,7 +219,7 @@ section[id]{scroll-margin-top:76px}
   .reveal{opacity:1;transform:none}
 }
 </style>
-</head>
+<link rel="stylesheet" href="../privacy/storage.css?v=1"><script defer src="../privacy/storage.js?v=1" data-site="filasova"></script></head>
 <body>
 
 <div class="cursor-dot" id="cDot"></div>
@@ -404,13 +404,13 @@ section[id]{scroll-margin-top:76px}
           <input type="tel" class="quiz-input" id="qPhone" placeholder="Телефон для связи: +7 (___) ___-__-__" required>
           <textarea class="quiz-input" id="qComment" placeholder="Комментарий (необязательно): ваши вопросы или пожелания"></textarea>
         </div>
-        <div class="quiz-nav"><button type="button" class="quiz-btn quiz-btn-back" data-back>← Назад</button><button type="submit" class="quiz-btn quiz-btn-next" id="qSubmit">Отправить бриф →</button></div>
+        <p>Демонстрационный бриф. Ответы используются в этой вкладке.</p><p><a href="privacy.html">Политика конфиденциальности</a></p><div class="quiz-nav"><button type="button" class="quiz-btn quiz-btn-back" data-back>← Назад</button><button type="submit" class="quiz-btn quiz-btn-next" id="qSubmit">Посмотреть результат</button></div>
       </div>
       <div class="quiz-step" data-step="success">
         <div class="quiz-success">
           <div class="check">✓</div>
-          <h3>Бриф отправлен!</h3>
-          <p>Спасибо за ответы. Я изучу их и свяжусь с вами в течение 24 часов по номеру, который вы указали.</p>
+          <h3>Бриф заполнен</h3>
+          <p>Пробный бриф заполнен. Ответы остались в этой вкладке.</p>
         </div>
       </div>
     </form>
@@ -427,7 +427,7 @@ section[id]{scroll-margin-top:76px}
 <footer>
   <div>© 2025 BEYOND CORE · ФИЛАСОВА</div>
   <div>Сделано с <span style="color:var(--accent)">♥</span> · <a href="index.html">Портфолио</a></div>
-</footer>
+<div class="privacy-footer"><a href="privacy.html">Политика конфиденциальности</a><button type="button" data-privacy-settings>Настройки cookie</button></div></footer>
 
 <script>
 const dot=document.getElementById('cDot'),ring=document.getElementById('cRing');
@@ -489,8 +489,7 @@ document.getElementById('quizForm').addEventListener('submit',e=>{
   const name=document.getElementById('qName').value.trim();
   const phone=document.getElementById('qPhone').value.trim();
   if(!name||!phone){toast('Укажите имя и телефон');return}
-  answers.name=name;answers.phone=phone;answers.comment=document.getElementById('qComment').value.trim();
-  console.log('QUIZ ANSWERS:',answers);
+  e.target.reset();
   showStep('success');
 });
 

@@ -9,12 +9,12 @@ let ready = false;
 function setModelMode(enabled) {
   frame.dataset.mode = enabled ? 'model' : 'render';
   toggle.setAttribute('aria-pressed', String(enabled));
-  toggle.textContent = enabled ? 'К визуализации' : 'Смотреть в 3D';
+  toggle.textContent = enabled ? 'К фоторендеру' : 'Открыть 3D-рендер';
   controls.hidden = !enabled || !ready;
   hint.hidden = !enabled || !ready;
 }
 
-toggle.addEventListener('click', async () => {
+async function changeView() {
   if (frame.dataset.mode === 'model') {
     status.textContent = '';
     setModelMode(false);
@@ -31,7 +31,7 @@ toggle.addEventListener('click', async () => {
   // The model needs its visible dimensions to size the canvas.
   setModelMode(true);
   try {
-    starting ??= import('./scene.js').then(module => module.mountVilla());
+    starting ??= import('./scene.js?v=3d-villa').then(module => module.mountVilla());
     await starting;
     ready = true;
     frame.classList.add('model-ready');
@@ -44,4 +44,12 @@ toggle.addEventListener('click', async () => {
   } finally {
     toggle.disabled = false;
   }
-});
+}
+toggle.addEventListener('click', changeView);
+if (new URLSearchParams(location.search).get('view') === '3d') {
+  new IntersectionObserver(([entry], observer) => {
+    if (!entry.isIntersecting) return;
+    observer.disconnect();
+    if (frame.dataset.mode === 'render' && !toggle.disabled) changeView();
+  }, {rootMargin:'120px'}).observe(frame);
+}
