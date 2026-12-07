@@ -162,6 +162,13 @@ dialog::backdrop{background:#31252099}
 .campaign,.request-panel{border:1px solid var(--line);border-radius:var(--radius);background:var(--cream);padding:clamp(1rem,4vw,2.4rem)}
 .campaign{display:grid;gap:.7rem;justify-items:start}.campaign p{white-space:pre-wrap;overflow-wrap:anywhere}
 .request-form{display:grid;gap:.8rem;max-width:37rem}.request-form .request-check{display:flex;align-items:flex-start;gap:.5rem}.request-form button{justify-self:start}
+.booking-form{border-top:1px solid var(--tan);margin-top:1rem;padding-top:1rem}
+.booking-form[hidden]{display:none}
+.booking-form .demo-note{margin:0}
+.booking-slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}
+.booking-slots select{background:var(--paper);font:inherit;color:inherit;border:1px solid var(--tan);border-radius:.7rem;min-height:44px;padding:.5rem;width:100%}
+#booking-status{margin:.85rem 0;overflow-wrap:anywhere}
+#booking-status:empty{display:none}
 .season-effect{pointer-events:none;position:fixed;inset:0;z-index:3;overflow:hidden}
 .season-effect i{position:absolute;left:var(--x);width:.62rem;height:.42rem;opacity:.34;transform:translateY(-1rem);animation:drift var(--speed) var(--delay) linear infinite}
 body[data-season=autumn]{--paper:#f5eee7;--cream:#eadbd0;--tan:#ab815f}
@@ -218,3 +225,9 @@ body[data-season=winter] .winter-catalog>.catalog-content{
   width:min(calc(100% - 2*var(--edge) - clamp(12px,3vw,52px)),1280px);
 }
 @media(max-width:420px){body[data-season=winter] .winter-catalog .products{gap:.55rem}body[data-season=winter] .winter-catalog .product-copy{padding:.56rem}}
+.legal-page{max-width:49rem;padding-block:clamp(2rem,7vw,5rem)}
+.legal-page h1{font-size:clamp(2.2rem,6.6vw,4.2rem);line-height:1.04;margin:1.4rem 0 1.15rem;overflow-wrap:break-word}
+.legal-page h2{font-size:clamp(1.3rem,4vw,2rem);line-height:1.2;margin:1.45rem 0 .45rem}
+.legal-page p{margin:0 0 .85rem}
+.legal-page p a{text-decoration:underline;text-underline-offset:.2em}
+.legal-page>.button{margin-top:1rem}

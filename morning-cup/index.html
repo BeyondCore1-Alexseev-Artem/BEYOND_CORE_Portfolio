@@ -40,7 +40,7 @@
       <a class="brand" href="#top" aria-label="Утро в Чашке, на главную"><svg class="icon"><use href="#i-cup"/></svg><span>Утро в<br>Чашке</span></a>
       <button class="icon-button mobile-nav" type="button" aria-label="Открыть меню" aria-controls="navigation" aria-expanded="false"><svg class="icon"><use href="#i-menu"/></svg></button>
       <nav class="navigation" id="navigation" aria-label="Основная навигация">
-        <a href="#menu">Меню</a><a href="#about">О нас</a><a href="#recipes">Рецепты</a><a href="#delivery">Доставка</a><a href="#contacts">Контакты</a>
+        <a href="#menu">Меню</a><a href="#about">О нас</a><a href="#recipes">Рецепты</a><a href="#delivery">Самовывоз</a><a href="#contacts">Контакты</a>
       </nav>
       <button class="icon-button basket-button" data-open-basket type="button" aria-label="Корзина, 0 товаров"><svg class="icon"><use href="#i-bag"/></svg><span class="basket-count" aria-hidden="true">0</span></button>
     </header>
@@ -106,7 +106,7 @@
     </section>
 
     <section class="section menu-section winter-catalog" id="menu"><div class="wrap catalog-content">
-      <div class="section-title reveal"><h2 id="menu-title">Меню</h2></div>
+      <div class="section-title reveal"><h2 id="menu-title">Меню</h2><p>Забронируйте заказ в корзине и выберите, к какому времени приготовить кофе.</p></div>
       <div class="filters reveal" role="group" aria-label="Категории меню">
         <button type="button" data-category="all" aria-pressed="true" aria-controls="food-grid">Всё меню</button>
         <button type="button" data-category="breakfast" aria-pressed="false" aria-controls="food-grid">Завтраки</button>
@@ -125,7 +125,7 @@
 
     <section class="section wrap" id="promotions" hidden><div class="section-title"><h2>Акции и розыгрыши</h2></div><div class="campaign-grid" id="campaign-grid"></div></section>
     <section class="section wrap" id="delivery">
-      <div class="delivery-panel reveal"><div><p class="eyebrow"><svg class="icon"><use href="#i-box"/></svg> Доставка</p><h2>Завтрак с собой</h2><p>Соберите завтрак и напитки в корзине. В этой версии онлайн-оплата и доставка недоступны.</p></div><button class="button button-light" type="button" data-open-basket>Открыть корзину <svg class="icon"><use href="#i-arrow"/></svg></button></div>
+      <div class="delivery-panel reveal"><div><p class="eyebrow"><svg class="icon"><use href="#i-box"/></svg> Самовывоз</p><h2>Завтрак с собой</h2><p>Добавьте блюда и напитки в корзину, выберите время самовывоза и дождитесь подтверждения кофейни.</p></div><button class="button button-light" type="button" data-open-basket>Открыть корзину <svg class="icon"><use href="#i-arrow"/></svg></button></div>
     </section>
 
     <section class="section wrap" id="requests" hidden>
@@ -135,7 +135,7 @@
         <label>Телефон или email<input name="contact" required minlength="5" maxlength="100"></label>
         <label>Сообщение<textarea name="message" rows="3" maxlength="700"></textarea></label>
         <label hidden>Сайт<input name="website" tabindex="-1" autocomplete="off"></label>
-        <label class="request-check"><input name="consent" type="checkbox" required> Согласен, чтобы кофейня использовала мой контакт для ответа на заявку.</label>
+        <label class="request-check"><input name="consent" type="checkbox" required> Согласен на обработку контакта для ответа на заявку.</label><a class="text-button" href="consent.html" target="_blank" rel="noopener">Условия согласия</a>
         <button class="button button-dark" type="submit">Отправить заявку</button>
         <p id="request-status" role="status"></p>
         <button class="text-button" id="request-reset" type="button" hidden>Оставить обычную заявку</button>
@@ -156,7 +156,7 @@
   <footer class="footer"><div class="wrap footer-inner">
     <a class="brand" href="#top" aria-label="Утро в Чашке, на главную"><svg class="icon"><use href="#i-cup"/></svg><span>Утро в<br>Чашке</span></a>
     <div class="footer-socials" aria-label="Социальные сети"><a href="https://t.me/beyondcore_webdev_bot">Telegram · BEYOND CORE</a><a href="https://vk.com/share.php?url=https%3A%2F%2Fbeyondcore1-alexseev-artem.github.io%2FBEYOND_CORE_Portfolio%2Fmorning-cup%2F">Поделиться ВКонтакте</a></div>
-    <div><p>© <span id="year">2026</span> Утро в Чашке</p><button class="text-button" type="button" id="open-storage">Данные в браузере</button><br><a class="text-button" href="https://morning-cup-bc.middlepaint1.chatgpt.site/admin">Вход для владельца</a></div>
+    <div><p>© <span id="year">2026</span> Утро в Чашке</p><button class="text-button" type="button" id="open-storage">Данные в браузере</button><br><a class="text-button" href="privacy.html">Политика обработки данных</a><br><a class="text-button" href="https://morning-cup-bc.middlepaint1.chatgpt.site/admin">Вход для владельца</a></div>
   </div></footer>
 
   <dialog class="basket-panel" id="basket" aria-labelledby="basket-title">
@@ -164,12 +164,28 @@
     <ul class="basket-items" id="basket-items"></ul>
     <p class="basket-empty" id="basket-empty">Корзина пока пуста</p>
     <div class="basket-total" id="basket-total" hidden><span>Итого</span><strong id="basket-sum"></strong></div>
-    <p class="demo-note">Корзина сохранится в этом браузере. Оформление заказа не подключено.</p>
+    <form class="request-form booking-form" id="booking-form" hidden>
+      <h3>Бронь на самовывоз</h3>
+      <p class="demo-note">Укажите время по Москве. Кофейня свяжется с вами для подтверждения и приготовит заказ к согласованному времени.</p>
+      <div class="booking-slots">
+        <label>Дата<select name="date" required disabled></select></label>
+        <label>Время<select name="time" required disabled></select></label>
+      </div>
+      <button class="text-button" type="button" id="booking-retry" hidden>Обновить время</button>
+      <label>Имя<input name="name" autocomplete="given-name" maxlength="80" required></label>
+      <label>Телефон для подтверждения<input name="contact" type="tel" autocomplete="tel" minlength="5" maxlength="100" required></label>
+      <label class="request-check"><input name="consent" type="checkbox" required> Согласен на обработку контакта для подтверждения брони.</label><a class="text-button" href="consent.html" target="_blank" rel="noopener">Условия согласия</a>
+      <button class="button button-dark" type="submit" disabled>Отправить бронь</button>
+    </form>
+    <p id="booking-status" role="status"></p>
     <button class="button button-dark" type="button" data-close-dialog>Вернуться к меню</button>
   </dialog>
   <dialog class="storage-panel" id="storage" aria-labelledby="storage-title">
     <div class="dialog-heading"><h2 id="storage-title">Данные в браузере</h2><button class="icon-button" type="button" data-close-dialog aria-label="Закрыть"><svg class="icon"><use href="#i-close"/></svg></button></div>
-    <p>В браузере хранятся только позиции вашей корзины. Сайт не использует аналитические и рекламные cookie. Хостинг GitHub Pages может обрабатывать IP-адрес для безопасности. Если вы отправите заявку, её контакт и сообщение сохранит CRM кофейни для ответа. Доступ к ним есть у владельца панели управления.</p>
+    <p>В браузере хранятся только позиции вашей корзины. Сайт не использует аналитические и рекламные cookie. Хостинг GitHub Pages может обрабатывать IP-адрес для безопасности. Когда вы отправляете заявку или бронь, CRM кофейни сохраняет ваш контакт и детали запроса для ответа. Доступ к ним есть у владельца панели управления.</p>
+    <p><a class="text-button" href="cookies.html">Подробнее о данных в браузере</a></p>
+    <button class="text-button" type="button" id="clear-cart">Очистить корзину</button>
+    <p id="storage-status" role="status"></p>
     <button type="button" class="button button-dark" id="clear-storage">Очистить корзину</button>
     <p id="storage-status" role="status"></p>
   </dialog>
@@ -199,6 +215,12 @@
       let requestId = '';
       const key = 'beyondcore.morningcup.cart.v1';
       const basket = document.querySelector('#basket');
+      const bookingForm = document.querySelector('#booking-form');
+      const bookingStatus = document.querySelector('#booking-status');
+      const bookingRetry = document.querySelector('#booking-retry');
+      const bookingDay = bookingForm.elements.date;
+      const bookingTime = bookingForm.elements.time;
+      const bookingSubmit = bookingForm.querySelector('[type=submit]');
       const list = document.querySelector('#basket-items');
       const counter = document.querySelector('.basket-count');
       const basketButton = document.querySelector('.basket-button');
@@ -210,11 +232,15 @@
       const motion = matchMedia('(prefers-reduced-motion: reduce)');
       let toastTimer;
       const cart = new Map();
+      const pendingCart = new Map();
+      let slots = [], loadingSlots = false, sendingBooking = false, bookingAttempt;
 
       try {
         const saved = JSON.parse(localStorage.getItem(key) || '{}');
         for (const [id, quantity] of Object.entries(saved || {})) {
-          if (items.has(id) && Number.isInteger(quantity) && quantity > 0) cart.set(id, Math.min(99, quantity));
+          if (Number.isInteger(quantity) && quantity > 0) {
+            (items.has(id)?cart:pendingCart).set(id,Math.min(99,quantity));
+          }
         }
       } catch { /* Корзина доступна в этой вкладке. */ }
 
@@ -303,18 +329,96 @@
         document.querySelector('#basket-total').hidden = !count;
         document.querySelector('#basket-empty').hidden = Boolean(count);
         document.querySelector('#basket-sum').textContent = price.format(total);
+        bookingForm.hidden = !count;
+      }
+
+      function saveCart() {
+        try {
+          if (cart.size || pendingCart.size) localStorage.setItem(key,JSON.stringify(Object.fromEntries([...pendingCart,...cart])));
+          else localStorage.removeItem(key);
+        } catch { /* Корзина доступна в этой вкладке. */ }
       }
 
       function changeQuantity(id, amount) {
+        if (sendingBooking) return;
         const next = Math.min(99, (cart.get(id) || 0) + amount);
         if (next > 0) cart.set(id,next);
         else cart.delete(id);
-        try {
-          if (cart.size) localStorage.setItem(key,JSON.stringify(Object.fromEntries(cart)));
-          else localStorage.removeItem(key);
-        } catch { /* Корзина доступна в этой вкладке. */ }
+        bookingStatus.textContent='';
+        saveCart();
         updateCart();
       }
+
+      function setBookingTimes(previous='') {
+        const times=slots.find(day=>day.date===bookingDay.value)?.times || [];
+        bookingTime.replaceChildren(new Option('Выберите время',''),...times.map(time=>new Option(time,time)));
+        if (times.includes(previous)) bookingTime.value=previous;
+        bookingTime.disabled=!times.length;
+        bookingSubmit.disabled=!bookingTime.value || sendingBooking;
+      }
+
+      async function loadBookingSlots() {
+        if (loadingSlots || sendingBooking || !cart.size) return;
+        loadingSlots=true;
+        bookingRetry.hidden=true;
+        const [date,time]=[bookingDay.value,bookingTime.value];
+        bookingDay.disabled=bookingTime.disabled=bookingSubmit.disabled=true;
+        try {
+          const response=await fetch(apiOrigin+'/api/booking-slots',{signal:AbortSignal.timeout(6000)});
+          if (!response.ok) throw new Error();
+          slots=(await response.json()).days;
+          const dateLabel=new Intl.DateTimeFormat('ru-RU',{weekday:'short',day:'numeric',month:'long',timeZone:'UTC'});
+          bookingDay.replaceChildren(new Option('Выберите дату',''),...slots.map(day=>new Option(dateLabel.format(new Date(day.date)),day.date)));
+          if (slots.some(day=>day.date===date)) bookingDay.value=date;
+          bookingDay.disabled=false;
+          setBookingTimes(time);
+        } catch {
+          bookingRetry.hidden=false;
+          bookingStatus.textContent='Не удалось загрузить время самовывоза. Попробуйте ещё раз.';
+        } finally {
+          loadingSlots=false;
+        }
+      }
+
+      bookingRetry.addEventListener('click',loadBookingSlots);
+      bookingDay.addEventListener('change',()=>setBookingTimes());
+      bookingTime.addEventListener('change',()=>{bookingSubmit.disabled=!bookingTime.value || sendingBooking;});
+      bookingForm.addEventListener('submit',async event=>{
+        event.preventDefault();
+        if (sendingBooking || !cart.size) return;
+        const order=Object.fromEntries(new FormData(bookingForm));
+        order.consent=order.consent==='on';
+        order.items=[...cart].map(([id,quantity])=>({id,quantity}));
+        order.total=order.items.reduce((sum,{id,quantity})=>sum+items.get(id)[4]*quantity,0);
+        const signature=JSON.stringify(order);
+        if (bookingAttempt?.signature!==signature) bookingAttempt={signature,id:crypto.randomUUID()};
+        sendingBooking=true;
+        bookingSubmit.disabled=true;
+        bookingStatus.textContent='Отправляем бронь…';
+        let refreshSlots=false;
+        try {
+          const response=await fetch(apiOrigin+'/api/bookings',{
+            method:'POST',headers:{'Content-Type':'application/json'},signal:AbortSignal.timeout(12000),
+            body:JSON.stringify({...order,id:bookingAttempt.id})
+          });
+          const data=await response.json();
+          refreshSlots=response.status===409;
+          if (!response.ok) throw new Error(data.error||'Бронь временно недоступна.');
+          cart.clear();
+          saveCart();
+          updateCart();
+          bookingForm.reset();
+          bookingAttempt=undefined;
+          bookingStatus.textContent='Бронь отправлена. Дождитесь подтверждения кофейни. Номер заявки '+data.id+'.';
+        } catch(error) {
+          bookingStatus.textContent=error instanceof TypeError || error.name==='TimeoutError'
+            ? 'Не удалось получить ответ от кофейни. Попробуйте отправить бронь ещё раз.' : error.message;
+        } finally {
+          sendingBooking=false;
+          bookingSubmit.disabled=!bookingTime.value;
+          if (refreshSlots) loadBookingSlots();
+        }
+      });
 
       renderProducts(foodGrid,'all');
       renderProducts(document.querySelector('#cup-grid'),'cups');
@@ -341,7 +445,10 @@
           toastTimer = setTimeout(() => toast.classList.remove('visible'),2200);
           if (!full && !motion.matches && typeof counter.animate === 'function') counter.animate([{transform:'scale(1)'},{transform:'scale(1.3)'},{transform:'scale(1)'}],{duration:320});
         }
-        if (event.target.closest('[data-open-basket]') && !basket.open) basket.showModal();
+        if (event.target.closest('[data-open-basket]') && !basket.open) {
+          basket.showModal();
+          loadBookingSlots();
+        }
         const close = event.target.closest('[data-close-dialog]');
         if (close) close.closest('dialog').close();
         if (event.target === basket || event.target === storage) event.target.close();
@@ -353,6 +460,14 @@
         changeQuantity(id,Number(change));
         const replacement = [...list.querySelectorAll('[data-change]')].find((item) => item.dataset.id === id && item.dataset.change === change);
         (replacement || list.querySelector('[data-change]') || basket.querySelector('[data-close-dialog]')).focus();
+      });
+      document.querySelector('#clear-cart').addEventListener('click',()=>{
+        if (sendingBooking) return;
+        cart.clear();
+        pendingCart.clear();
+        saveCart();
+        updateCart();
+        document.querySelector('#storage-status').textContent='Корзина очищена.';
       });
       document.querySelector('#open-storage').addEventListener('click',() => {
         document.querySelector('#storage-status').textContent = '';
@@ -435,6 +550,9 @@
         items.clear();
         for (const item of inventory) items.set(item[0],item);
         for (const id of cart.keys()) if (!items.has(id)) cart.delete(id);
+        for (const [id,quantity] of pendingCart) if (items.has(id)) cart.set(id,quantity);
+        pendingCart.clear();
+        saveCart();
         const feature=document.querySelector('.feature');
         feature.hidden=!items.has('pancake');
         if(!feature.hidden){
@@ -449,6 +567,7 @@
         renderProducts(foodGrid,foodCategory);
         renderProducts(document.querySelector('#cup-grid'),'cups');
         updateCart();
+        if (basket.open) loadBookingSlots();
         applySeason(data.settings.season);
         document.querySelector('#ticker').hidden=!data.settings.ticker;
         for(const target of ['#ticker-text','#ticker-copy']) document.querySelector(target).textContent=data.settings.ticker||'';
@@ -484,7 +603,7 @@
         }
         if(data.settings.loyaltyRate > 0 && requestEnabled){
           const intro=document.querySelector('#delivery .delivery-panel p:not(.eyebrow)');
-          intro.textContent='Соберите завтрак в корзине. В кофейне можно получать '+data.settings.loyaltyRate+'% от покупок бонусами. Онлайн-оплата не подключена.';
+          intro.textContent='Выберите время самовывоза в корзине. В кофейне можно получать '+data.settings.loyaltyRate+'% от покупок бонусами. Онлайн-оплата не подключена.';
         }
       }
       document.querySelector('.ticker-toggle').addEventListener('click',(event)=>{
