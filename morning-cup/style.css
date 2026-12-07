@@ -172,3 +172,49 @@ body[data-season=spring]{--paper:#f5f2eb;--cream:#e8e8d9;--tan:#8e9472}
 body[data-season=spring] .season-effect i{border-radius:85% 30%;background:#ca8390}
 @keyframes drift{from{transform:translate(0,-2vh) rotate(0)}to{transform:translate(48px,104vh) rotate(260deg)}}
 @media(prefers-reduced-motion:reduce){.season-effect,.ticker-toggle,#ticker-copy{display:none!important}.ticker-track{animation:none}.ticker-track span{white-space:normal;min-width:0;padding:0}}
+.winter-garland,.winter-tree{display:none}
+body[data-season=winter] .winter-garland{display:block;height:clamp(19px,3vw,34px);margin-top:-3px;margin-bottom:3px;pointer-events:none}
+.winter-garland svg{display:block;width:100%;height:100%;overflow:visible}
+body[data-season=winter] .winter-tree{display:block;position:absolute;z-index:2;right:clamp(.65rem,2.4vw,2rem);bottom:clamp(.45rem,1.8vw,1.4rem);width:clamp(49px,8cqw,107px);height:auto;pointer-events:none;filter:drop-shadow(0 3px 4px #2b2f3930)}
+body:has(dialog[open]) .season-effect{visibility:hidden}
+.season-effect i{width:var(--size);height:var(--size);opacity:var(--alpha);animation:season-fall var(--speed) var(--delay) linear infinite}
+.season-effect svg{display:block;width:100%;height:100%;overflow:visible}
+body[data-season=autumn] .season-effect i{background:none;border-radius:0}
+body[data-season=winter] .season-effect i{width:var(--size);height:var(--size);color:#92c9ec;background:none;border-radius:0;box-shadow:none;filter:drop-shadow(0 0 2px #e0f5ff)}
+@keyframes season-fall{
+  0%{transform:translate(0,-5vh) rotate(-35deg)}
+  35%{transform:translate(var(--sway),34vh) rotate(23deg)}
+  67%{transform:translate(0,68vh) rotate(113deg)}
+  100%{transform:translate(var(--sway),105vh) rotate(208deg)}
+}
+body[data-season=winter] .winter-catalog{
+  --edge:clamp(13px,3.8vw,52px);
+  --mantle:clamp(36px,8.5vw,124px);
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  padding-top:calc(var(--mantle) + clamp(1.05rem,3vw,2.4rem));
+  padding-bottom:clamp(2rem,4vw,4rem);
+}
+body[data-season=winter] .winter-catalog::before,body[data-season=winter] .winter-catalog::after{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  pointer-events:none;
+}
+body[data-season=winter] .winter-catalog::before{
+  inset:calc(var(--mantle) * .67) max(0px, calc((100% - 1430px) / 2)) 0;
+  background:url(assets/winter-catalog-side.webp) repeat-y left top / var(--edge) auto,
+             url(assets/winter-catalog-side.webp) repeat-y right top / var(--edge) auto;
+  mask-image:linear-gradient(to bottom,#000 0%,#000 85%,transparent 100%);
+}
+body[data-season=winter] .winter-catalog::after{
+  inset:.25rem max(0px, calc((100% - 1430px) / 2)) auto;
+  height:var(--mantle);
+  background:url(assets/winter-catalog-top.webp) center top / 100% 100% no-repeat;
+  filter:drop-shadow(0 3px 4px #302c2825);
+}
+body[data-season=winter] .winter-catalog>.catalog-content{
+  width:min(calc(100% - 2*var(--edge) - clamp(12px,3vw,52px)),1280px);
+}
+@media(max-width:420px){body[data-season=winter] .winter-catalog .products{gap:.55rem}body[data-season=winter] .winter-catalog .product-copy{padding:.56rem}}

@@ -26,6 +26,13 @@
     <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
     <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
     <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="season-maple" viewBox="0 0 48 48">
+      <path fill="currentColor" d="m23.8 1.7 4.5 9.3 4.7-3-1.6 12 6.7-5 .3 4.4 7.1-.7-2.7 6.6 3.1 2.4-11.2 8.6 1.4 4.5-11.2-2 .2 8.7h-2.6l.3-8.7-11.2 2 1.6-4.5L2 27.7l3.2-2.4-2.8-6.6 7.1.7.3-4.4 6.7 5-1.6-12 4.7 3z"/>
+      <path d="M24 37V12m0 12-6-5m6 11 8-7m-8 9-9-5" fill="none" stroke="#fff4dd" stroke-width="1" opacity=".39" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="season-snow" viewBox="0 0 48 48">
+      <path d="M24 3v42M6 13.5l36 21M6 34.5l36-21M18 7l6 6 6-6m-12 34 6-6 6 6M6.5 21.3l8-2.9-1.1-8.4m28.1 16.7-8 2.9 1.1 8.4m-28.1-11.3 8 2.9-1.1 8.4m28.1-16.7-8-2.9 1.1-8.4" fill="none" stroke="currentColor" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
   </svg>
 
   <div class="first">
@@ -37,8 +44,26 @@
       </nav>
       <button class="icon-button basket-button" data-open-basket type="button" aria-label="Корзина, 0 товаров"><svg class="icon"><use href="#i-bag"/></svg><span class="basket-count" aria-hidden="true">0</span></button>
     </header>
+    <div class="winter-garland wrap" aria-hidden="true">
+      <svg viewBox="0 0 600 38" preserveAspectRatio="none" focusable="false">
+        <defs>
+          <pattern id="tinsel-branches" width="12" height="9" patternUnits="userSpaceOnUse"><path d="M0 5 5 1m-2 8 5-7m-1 7 5-6" fill="none" stroke="#b1c6a9" stroke-width="1.25" opacity=".52"/></pattern>
+          <g id="garland-swag"><path d="M0 5Q50 40 100 5" fill="none" stroke="#557b62" stroke-width="7"/><path d="M0 5Q50 40 100 5" fill="none" stroke="url(#tinsel-branches)" stroke-width="7"/><path d="M0 6Q50 41 100 6" fill="none" stroke="#b9a477" stroke-width=".7"/><circle cx="19" cy="17" r="2" fill="#ffce77"/><circle cx="40" cy="23" r="2" fill="#f3a5a1"/><circle cx="61" cy="23" r="2" fill="#a5d6e8"/><circle cx="81" cy="17" r="2" fill="#f5dba4"/></g>
+        </defs>
+        <use href="#garland-swag"/><use href="#garland-swag" x="100"/><use href="#garland-swag" x="200"/><use href="#garland-swag" x="300"/><use href="#garland-swag" x="400"/><use href="#garland-swag" x="500"/>
+      </svg>
+    </div>
     <section class="hero wrap" id="top" aria-labelledby="main-title">
       <img class="hero-photo" src="assets/hero.webp" alt="" fetchpriority="high">
+      <svg class="winter-tree" viewBox="0 0 84 120" aria-hidden="true" focusable="false">
+        <path d="M38 95h8v15h-8z" fill="#805946"/>
+        <path d="M42 14 23 43h10L17 66h11L10 96q32 13 64 0L56 66h11L51 43h10Z" fill="#48705b"/>
+        <path d="M42 14 61 43H51l13 20-22-9-20 8 11-19H23Z" fill="#6c9275"/>
+        <path d="M28 52q18 5 29 1M22 72q18 7 38 1M15 90q28 8 54 1" stroke="#eed5a3" stroke-width="2.7" fill="none" stroke-linecap="round"/>
+        <path d="m42 2 2 5 5 .4-4 3.3 1.3 5.3-4.3-2.9-4.4 2.9 1.3-5.3-4-3.3 5-.4Z" fill="#ffdea1"/>
+        <g fill="#e1a09a"><circle cx="34" cy="46" r="2.5"/><circle cx="48" cy="68" r="2.8"/><circle cx="27" cy="84" r="3"/></g>
+        <g fill="#d2e8ef"><circle cx="45" cy="34" r="2.5"/><circle cx="31" cy="64" r="2.6"/><circle cx="55" cy="84" r="2.6"/></g>
+      </svg>
       <div class="hero-copy">
         <p class="eyebrow"><span></span> Morning Cup · Кофейня</p>
         <h1 id="main-title"><span>Вкусные утра</span><span>начинаются</span><span>здесь</span></h1>
@@ -80,8 +105,8 @@
       </ol>
     </section>
 
-    <section class="section menu-section" id="menu"><div class="wrap">
-      <div class="section-title reveal"><h2>Меню</h2></div>
+    <section class="section menu-section winter-catalog" id="menu"><div class="wrap catalog-content">
+      <div class="section-title reveal"><h2 id="menu-title">Меню</h2></div>
       <div class="filters reveal" role="group" aria-label="Категории меню">
         <button type="button" data-category="all" aria-pressed="true" aria-controls="food-grid">Всё меню</button>
         <button type="button" data-category="breakfast" aria-pressed="false" aria-controls="food-grid">Завтраки</button>
@@ -93,10 +118,10 @@
       <noscript><p>Для фильтров меню и корзины включите JavaScript.</p></noscript>
     </div></section>
 
-    <section class="section wrap" id="cups">
+    <section class="section winter-catalog" id="cups"><div class="wrap catalog-content">
       <div class="section-title reveal"><h2>Каталог стаканов</h2><p>Экологичные материалы, фирменный минималистичный принт и удобная форма. Подходят для горячих и холодных напитков.</p></div>
       <div class="products cup-grid" id="cup-grid"></div>
-    </section>
+    </div></section>
 
     <section class="section wrap" id="promotions" hidden><div class="section-title"><h2>Акции и розыгрыши</h2></div><div class="campaign-grid" id="campaign-grid"></div></section>
     <section class="section wrap" id="delivery">
@@ -214,7 +239,7 @@
               image.classList.add('photo-fallback');
             }
           },{once:true});
-          if (group === 'cups' && /^cup-(morning|steam|warmth|comfort)$/.test(id)) {
+          if (group === 'cups' && /^cup-(morning|steam|warmth|comfort)$/.test(id) && (!photo || photo==='assets/'+id+'.webp')) {
             const image = card.querySelector('.product-image');
             image.classList.add(id);
             const mark = document.querySelector('#cup-print').content.cloneNode(true);
@@ -346,15 +371,35 @@
       function applySeason(season) {
         if (!['summer','autumn','winter','spring'].includes(season)) return;
         document.body.dataset.season = season;
+        document.querySelector('#menu-title').textContent=season==='winter'?'Новогодний каталог':'Меню';
         const effect = document.querySelector('#season-effect');
         effect.replaceChildren();
         if (season === 'summer' || motion.matches) return;
-        for (let i=0;i<9;i++) {
-          const flake = document.createElement('i');
-          flake.setAttribute('style','--x:'+((13+i*29)%100)+'%;--delay:-'+(2.4*i)+'s;--speed:'+(16+(i*7)%11)+'s');
-          effect.append(flake);
+        const shades = ['#e7aa38','#d99235','#cc712d','#bf5d33','#ab4d37','#894633'];
+        const namespace = 'http://www.w3.org/2000/svg';
+        const leaf = season === 'autumn';
+        const snow = season === 'winter';
+        for (let i=0;i<(snow?16:leaf?11:9);i++) {
+          const particle = document.createElement('i');
+          particle.style.setProperty('--x',((5+i*29)%99)+'%');
+          particle.style.setProperty('--delay',-(2.37*i)+'s');
+          particle.style.setProperty('--speed',(19+(i*7)%13)+'s');
+          particle.style.setProperty('--size',(snow?11+(i*5)%14:leaf?21+(i*7)%18:12)+'px');
+          particle.style.setProperty('--alpha',String((snow?.27:.34)+(i%4)*.06));
+          particle.style.setProperty('--sway',((i%2?-1:1)*(24+i%5*11))+'px');
+          if (leaf) particle.style.color=shades[i%shades.length];
+          if (leaf || snow) {
+            const svg = document.createElementNS(namespace,'svg');
+            svg.setAttribute('viewBox','0 0 48 48');
+            const use = document.createElementNS(namespace,'use');
+            use.setAttribute('href',leaf?'#season-maple':'#season-snow');
+            svg.append(use);
+            particle.append(svg);
+          }
+          effect.append(particle);
         }
       }
+      motion.addEventListener('change',()=>applySeason(document.body.dataset.season));
       function openRequest(campaign,title) {
         requestCampaign=campaign;
         requestId='';
@@ -396,6 +441,10 @@
           feature.querySelector('h2').textContent=items.get('pancake')[2];
           feature.querySelector('.feature-copy>p:not(.eyebrow)').textContent=items.get('pancake')[3];
           feature.querySelector('.feature-actions strong').textContent=price.format(items.get('pancake')[4]);
+          const photo=items.get('pancake')[5];
+          const featureImage=feature.querySelector('img');
+          if (photo && photo!=='assets/pancake.webp') featureImage.src=photo;
+          featureImage.alt=items.get('pancake')[2];
         }
         renderProducts(foodGrid,foodCategory);
         renderProducts(document.querySelector('#cup-grid'),'cups');
