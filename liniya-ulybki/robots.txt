@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://beyondcore1-alexseev-artem.github.io/BEYOND_CORE_Portfolio/liniya-ulybki/sitemap.xml
