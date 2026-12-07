@@ -63,7 +63,8 @@ const booking = document.querySelector('#booking');
 for (const trigger of document.querySelectorAll('[data-book]')) {
   trigger.addEventListener('click', () => {
     updateDates();
-    booking.querySelector('[name="service"]').value = trigger.dataset.service || '';
+    booking.querySelector('form').elements.namedItem('service').value = trigger.dataset.service || '';
+    booking.querySelector('form').elements.namedItem('clinic').value = trigger.dataset.clinic || '';
     openDialog(booking);
   });
 }
@@ -157,19 +158,23 @@ for (const slider of document.querySelectorAll('[data-slider]')) {
   const cards = [...track.children];
   const previous = slider.querySelector('[data-step="-1"]');
   const next = slider.querySelector('[data-step="1"]');
+  const cardPosition = card => card.getBoundingClientRect().left - cards[0].getBoundingClientRect().left;
   function activeIndex() {
-    const distance = card => Math.abs(card.offsetLeft - cards[0].offsetLeft - track.scrollLeft);
+    const distance = card => Math.abs(cardPosition(card) - track.scrollLeft);
     return cards.reduce((best, card, index) => distance(card) < distance(cards[best]) ? index : best, 0);
   }
   function updateSlider() {
     previous.disabled = track.scrollLeft <= 2;
     next.disabled = track.scrollLeft >= track.scrollWidth - track.clientWidth - 2;
-    label.textContent = (activeIndex() + 1) + ' / ' + cards.length;
+    const first = activeIndex() + 1;
+    const visible = Math.round(track.clientWidth / cards[0].getBoundingClientRect().width) || 1;
+    const last = Math.min(cards.length, first + visible - 1);
+    label.textContent = (first === last ? first : first + '–' + last) + ' / ' + cards.length;
   }
   for (const button of [previous, next]) {
     button.addEventListener('click', () => {
       const index = Math.max(0, Math.min(cards.length - 1, activeIndex() + Number(button.dataset.step)));
-      track.scrollTo({ left: cards[index].offsetLeft - cards[0].offsetLeft, behavior: reduced.matches ? 'instant' : 'smooth' });
+      track.scrollTo({ left: cardPosition(cards[index]), behavior: reduced.matches ? 'auto' : 'smooth' });
     });
   }
   track.addEventListener('scroll', updateSlider, { passive: true });
@@ -177,16 +182,24 @@ for (const slider of document.querySelectorAll('[data-slider]')) {
   updateSlider();
 }
 
-for (const button of document.querySelectorAll('[data-load-map]')) {
-  button.addEventListener('click', () => {
-    const wrapper = button.closest('[data-map]');
-    const map = document.createElement('iframe');
-    map.title = 'Яндекс Карта. Демонстрационная область Москвы';
-    map.src = wrapper.dataset.mapUrl;
+const mapWrapper = document.querySelector('[data-map]');
+if (mapWrapper) {
+  function loadMap(src, name) {
+    const map = mapWrapper.querySelector('iframe') || document.createElement('iframe');
+    map.title = 'Яндекс Карта. ' + name;
     map.referrerPolicy = 'no-referrer';
-    wrapper.replaceChildren(map);
-    map.focus();
+    map.src = src;
+    if (!map.isConnected) mapWrapper.replaceChildren(map);
+    map.focus({ preventScroll: true });
+  }
+  mapWrapper.querySelector('[data-load-map]').addEventListener('click', () => {
+    loadMap(mapWrapper.dataset.mapUrl, 'Демонстрационная область Москвы');
   });
+  for (const link of document.querySelectorAll('[data-map-choice]')) {
+    link.addEventListener('click', () => {
+      loadMap(link.dataset.mapChoice, 'Район станции метро ' + link.dataset.mapName);
+    });
+  }
 }
 
 if ('IntersectionObserver' in window && !reduced.matches) {
