@@ -1,0 +1,78 @@
+{
+  "products": [
+    {
+      "id": "atlas",
+      "name": "Atlas 38",
+      "family": "Автоматика",
+      "description": "Изумрудный циферблат с эффектом солнечных лучей. Полированная сталь и лаконичный силуэт.",
+      "price": 64900,
+      "wholesale": 48500,
+      "stock": 12,
+      "image": "./assets/atlas.webp",
+      "diameter": "38 мм",
+      "material": "Сталь"
+    },
+    {
+      "id": "meridian",
+      "name": "Meridian Diver",
+      "family": "Автоматика",
+      "description": "Чёрный циферблат, контрастные метки и широкий стальной браслет.",
+      "price": 78900,
+      "wholesale": 59900,
+      "stock": 18,
+      "image": "./assets/meridian.webp",
+      "diameter": "41 мм",
+      "material": "Сталь"
+    },
+    {
+      "id": "nocturne",
+      "name": "Nocturne Classic",
+      "family": "Классика",
+      "description": "Светлый циферблат и тонкий корпус на чёрном кожаном ремешке.",
+      "price": 52900,
+      "wholesale": 39200,
+      "stock": 15,
+      "image": "./assets/nocturne.webp",
+      "diameter": "39 мм",
+      "material": "Сталь и кожа"
+    },
+    {
+      "id": "regatta",
+      "name": "Regatta Chrono",
+      "family": "Хронограф",
+      "description": "Глубокий синий циферблат и утопленные счётчики хронографа.",
+      "price": 89900,
+      "wholesale": 68800,
+      "stock": 10,
+      "image": "./assets/regatta.webp",
+      "diameter": "42 мм",
+      "material": "Сталь"
+    },
+    {
+      "id": "calibre",
+      "name": "Calibre Skeleton",
+      "family": "Автоматика",
+      "description": "Открытый механизм, бронзовый корпус и тёмный кожаный ремешок.",
+      "price": 115000,
+      "wholesale": 87500,
+      "stock": 8,
+      "image": "./assets/calibre.webp",
+      "diameter": "42 мм",
+      "material": "Бронза и кожа"
+    },
+    {
+      "id": "aureole",
+      "name": "Aureole 36",
+      "family": "Классика",
+      "description": "Циферблат цвета шампанского и браслет из двух оттенков металла.",
+      "price": 71900,
+      "wholesale": 54000,
+      "stock": 14,
+      "image": "./assets/aureole.webp",
+      "diameter": "36 мм",
+      "material": "Сталь"
+    }
+  ],
+  "ticker": "Премиальные часы  •  Розница и опт  •  Оптовые партии от 5 часов",
+  "minWholesale": 5
+}
