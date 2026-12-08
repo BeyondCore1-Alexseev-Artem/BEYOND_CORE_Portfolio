@@ -119,3 +119,4 @@ footer{background:#2b1c15;color:#fce7d3;font-size:.9rem}
 }
 @media(max-width:360px){.nav{gap:.45rem}.brand{width:6.2rem}.header .nav a{font-size:.78rem}.drinks p{font-size:.83rem}.hero h1{font-size:2.54rem}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+.poster-wrap .partner-lockup{width:min(100%,360px);margin-top:1.45rem}
