@@ -398,7 +398,7 @@ h1 em{font-weight:400;color:#ffc28b}
 h2{font-size:clamp(2.4rem,5.5vw,5.25rem);letter-spacing:-.037em;margin-top:.4rem;text-wrap:balance}
 .showcase{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.8rem}
 .product{min-width:0;border:1px solid var(--line);border-radius:.95rem;background:#fffdf9;overflow:hidden;display:grid;grid-template-rows:auto 1fr;box-shadow:0 12px 35px #6b391409}
-.product img{width:100%;aspect-ratio:1.2;object-fit:cover;background:#f3dcc3;transition:transform .35s ease}
+.product img{width:100%;height:auto;align-self:start;background:#f3dcc3;transition:transform .35s ease}
 .product:hover img{transform:scale(1.035)}
 .product>div{position:relative;padding:.9rem 1rem 1rem;display:grid;align-content:start;gap:.3rem}
 .product p{font-size:.76rem;color:#98451c;letter-spacing:.08em;text-transform:uppercase;font-weight:700}
@@ -462,7 +462,20 @@ button.text-link{background:transparent;border:0;padding:0;text-align:left}
  .offers{align-items:flex-start;flex-direction:column}
  .coffee::after{background:linear-gradient(90deg,#372011f5,#372011ab 65%,#37201145)}
 }
-@media(max-width:400px){.menu{grid-template-columns:minmax(0,1fr)}.menu li{min-height:4.5rem}.product>div{padding:.65rem}.product p{font-size:.67rem}.product button{font-size:.8rem}}
+@media(max-width:640px){
+ .showcase{gap:.65rem}
+ .product>div{display:flex;flex-direction:column;align-items:flex-start;gap:.45rem;padding:.7rem}
+ .product p{font-size:.67rem;line-height:1.2;letter-spacing:.045em}
+ .product h3{margin-bottom:.2rem;font-size:clamp(1rem,4.55vw,1.3rem);line-height:1.19;overflow-wrap:anywhere}
+ .product span{margin-top:auto;font-size:.81rem;white-space:nowrap}
+ .product .text-link{display:flex;align-items:center;justify-content:center;align-self:stretch;min-height:44px;margin:0;padding:.28rem .3rem;border-radius:.65rem;background:#ffe8d4;color:#933a12;text-align:center;font-size:.79rem;line-height:1.15}
+ .product .text-link:hover{background:#ffc592;color:#682b10}
+ .menu{grid-template-columns:minmax(0,1fr)}
+ .menu li{min-height:4.5rem}
+ .menu h3{overflow-wrap:anywhere}
+ .filter{min-height:44px}
+ .contact h2{font-size:clamp(1.7rem,8.5vw,2.4rem);overflow-wrap:anywhere}
+}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 </style>
 </head>
