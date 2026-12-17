@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#130e19">
+  <meta name="description" content="Бриф Beyond Core для запуска, переноса и передачи сайта.">
+  <title>Бриф на запуск сайта — Beyond Core</title>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./questions.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <img class="brand" src="./logo.webp" width="1200" height="405" alt="Beyond Core">
+    <button class="secondary theme" type="button" id="theme" aria-pressed="false">☀ Светлая тема</button>
+  </header>
+  <main class="layout">
+    <aside class="intro">
+      <h1>Бриф на<br>запуск сайта<span>.</span></h1>
+      <p>Ответьте на вопросы, чтобы подготовить сайт к публикации.</p>
+      <nav aria-label="Этапы брифа"><ol id="step-list"></ol></nav>
+    </aside>
+    <article class="card">
+      <div class="progress-label"><span id="counter"></span><span id="saved"></span></div>
+      <progress id="progress" max="6" value="1" aria-label="Прогресс заполнения"></progress>
+      <form id="brief">
+        <h2 tabindex="-1" id="step-title"></h2>
+        <p id="step-caption" class="caption"></p>
+        <div id="fields"></div>
+        <div class="actions">
+          <button type="button" class="secondary" id="back">Назад</button>
+          <button type="submit" class="primary" id="next">Продолжить</button>
+        </div>
+      </form>
+      <section id="review" hidden>
+        <h2 tabindex="-1" id="review-title">Проверьте ответы</h2>
+        <p class="caption">Выберите способ передачи готового брифа.</p>
+        <div id="summary"></div>
+        <div class="send">
+          <button type="button" class="primary" id="copy">Скопировать бриф</button>
+          <button type="button" class="secondary" id="telegram">Отправить в Telegram</button>
+        </div>
+        <p id="telegram-hint" class="caption telegram-hint"></p>
+        <p id="result" role="status" aria-live="polite"></p>
+        <div id="manual-copy" hidden><label for="copy-text">Готовый текст для копирования</label><textarea id="copy-text" readonly rows="7"></textarea></div>
+        <div class="review-bottom">
+          <a href="https://t.me/ArtemCamelOriginal" target="_blank" rel="noopener noreferrer">Написать Артёму</a>
+          <button type="button" class="quiet" id="reset">Очистить черновик</button>
+        </div>
+      </section>
+      <noscript>Для заполнения брифа включите JavaScript в браузере.</noscript>
+    </article>
+  </main>
+
+</body>
+</html>
