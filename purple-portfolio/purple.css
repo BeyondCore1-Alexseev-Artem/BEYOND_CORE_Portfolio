@@ -64,6 +64,7 @@
 }
 .portrait-marquee text { fill: var(--purple); stroke: var(--purple); stroke-width: .3px;
   stroke-linejoin: round; paint-order: stroke fill; font: 700 19px var(--display); }
+.portrait-marquee .marquee-dot { font-family: Arial, sans-serif; }
 @keyframes portrait-marquee-spin { to { transform: rotate(360deg); } }
 .portrait-cutout {
   width: 84%; margin: 0;
@@ -72,14 +73,19 @@
 .portrait-cutout img { width: 100%; height: auto; }
 .experience-badge {
   position: absolute; right: 3%; bottom: 14%; z-index: 1;
-  width: clamp(4.5rem, 8vw, 6.25rem); aspect-ratio: 1; border-radius: 50%;
+  width: clamp(5.75rem, 10vw, 7.5rem); aspect-ratio: 1; border-radius: 50%;
   display: grid; align-content: center; justify-items: center; gap: .22rem;
   background: var(--accent); color: var(--accent-ink); border: 1px solid #ba83ff;
   box-shadow: 0 0 20px #9c4dff66;
   font: 700 clamp(.56rem,1.15vw,.72rem)/1.2 var(--display);
   text-align: center; text-transform: uppercase;
+  animation: experience-badge-float 4s ease-in-out infinite;
 }
 .experience-badge strong { font-size: 2em; }
+@keyframes experience-badge-float {
+  0%, 100% { transform: translateY(0) rotate(-6deg); }
+  50% { transform: translateY(-12px) rotate(6deg); }
+}
 .capabilities { background: #151121; border-color: #372b4c; }
 .capabilities .shell { gap: .75rem; }
 .capabilities span { font-weight: 800; color: #e0cafe; }
@@ -121,5 +127,5 @@ input[type="range"] { accent-color: var(--purple); }
   .hero .actions .button { width: 100%; }
 }
 @media (prefers-reduced-motion:reduce) {
-  .portrait-marquee { animation: none; }
+  .portrait-marquee, .experience-badge { animation: none; }
 }
